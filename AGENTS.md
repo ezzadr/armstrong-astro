@@ -378,3 +378,12 @@ starter.
      - Automatically POST the full list of newly created or modified canonical URLs (`https://armstronglocksmithinc.com/...`) to **both** `https://api.indexnow.org/indexnow` and `https://www.bing.com/indexnow` using our verified site key `a8f4c910e53b471286d9a17320afce65` (`keyLocation: "https://armstronglocksmithinc.com/a8f4c910e53b471286d9a17320afce65.txt"`), and confirm HTTP `200`/`202` in your report.
   2. **Google Search Console (Priority Indexing for New Pages & Blog Posts)**:
      - Whenever a brand-new page or blog post URL is published (or a high-priority page is overhauled), inspect the live URL in Google Search Console (`https://search.google.com/search-console?resource_id=https%3A%2F%2Farmstronglocksmithinc.com%2F`) and click **Request Indexing** so it enters Google's priority crawl queue immediately.
+
+## 14. ALWAYS INCLUDE A PLAIN-ENGLISH NEXT-STEP SEO & RANKING PLAN IN EVERY RESPONSE
+- **Rahim is a locksmith, not an SEO specialist — he relies on you to lead the strategy and tell him clearly what to do next to stay on top of Google rankings.**
+- **Mandatory `Rahim, Here Is What We Should Do Next` Plan Block in Every Response**:
+  - At the end of **every** reply (right before `ask_question`), include a short, plain-English **Recommended Next-Step Plan** written directly to Rahim (for example: *"Rahim, here is what we should do next to stay on top of Google:"*) covering:
+    1. **What to do next right now (Step 1)** — your single best recommended move, stated in everyday language with **why** it helps Google rankings, Google Maps, AI search, or phone/form leads (and which Gemini 4 model to use).
+    2. **What comes after that (Next 1–2 steps)** — the short prioritized sequence so he always sees the full game plan without guessing.
+    3. **Clear approval prompt** — let him either tap `(Recommended)` in `ask_question` to approve your plan or share his own recommendation/preference before you touch anything.
+- **Zero SEO Jargon Without Plain Translation:** Never drop raw terms like `schema`, `@graph`, `IndexNow`, `CTR`, or `dwell time` without explaining in 1 short phrase what it means for real customers finding him on Google or calling `(615) 625-8000`.
