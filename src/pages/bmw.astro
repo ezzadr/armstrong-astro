@@ -16,7 +16,7 @@ const seoDescription = `Lost your BMW key in Nashville? On-site BMW smart key cu
 const bmwSchema = [
   {
     "@context": "https://schema.org",
-    "@type": "Service",
+    "@type": ["Product", "Service"],
     "@id": "https://armstronglocksmithinc.com/bmw/#service",
     "serviceType": "BMW Car Key Replacement",
     "provider": { "@id": "https://armstronglocksmithinc.com/#locksmith" },
@@ -33,7 +33,7 @@ const bmwSchema = [
       "priceCurrency": "USD",
       "lowPrice": "195",
       "highPrice": "385",
-      "priceValidUntil": "2026-12-31",
+      "priceValidUntil": "2027-12-31",
       "availability": "https://schema.org/InStock",
       "seller": { "@id": "https://armstronglocksmithinc.com/#locksmith" }
     }
@@ -47,20 +47,20 @@ const bmwSchema = [
         "name": "Can you make a BMW key if all keys are lost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes! We decode the mechanical door lock cylinder with specialized Lishi tools and program brand-new smart proximity keys directly to your BMW's CAS, FEM, or BDC immobilizer module on-site. No towing to the dealership is required."
+          "text": "Yes! We decode the mechanical door lock cylinder with specialized Lishi tools and program brand-new smart proximity keys directly to your BMW's EWS, CAS1–CAS4+, FEM, or BDC immobilizer module on-site (and order 2020–2026 keys by VIN at our shop). No towing to the dealership is required."
         }
       },
       {
         "@type": "Question",
-        "name": "How much does BMW key replacement cost compared to the dealership?",
+        "name": "How much do I save compared to the BMW dealer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "BMW dealerships typically charge $650 to $1,200+ plus mandatory towing fees and require a 7 to 10-day wait. Armstrong Locksmith provides same-day on-site BMW key replacement typically saving customers $300 to $650 with all-inclusive upfront pricing."
+          "text": "BMW dealerships typically charge $650 to $1,200+ plus mandatory towing fees and require a 7 to 10-day wait. Armstrong Locksmith provides same-day on-site BMW key replacement, typically saving customers $300 to $650 with upfront pricing."
         }
       },
       {
         "@type": "Question",
-        "name": "Will the Comfort Access push-to-start and keyless entry features work?",
+        "name": "Will Comfort Access push-to-start work?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Yes. We supply and program OEM-quality high-security smart keys that fully support BMW Comfort Access, proximity engine push-button starting, remote trunk release, and panic functions."
@@ -68,10 +68,10 @@ const bmwSchema = [
       },
       {
         "@type": "Question",
-        "name": "Which BMW immobilizer systems can you program in Nashville?",
+        "name": "Can I bring my BMW to your Thompson Ln shop?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Our master automotive locksmiths are equipped with dealer-level diagnostic tools (Autohex II, Autel IM608 Pro) capable of programming EWS, CAS2, CAS3, CAS3+, CAS4, CAS4+, FEM, and BDC systems across all 3, 4, 5, 7 Series, X Series, and M models."
+          "text": "Yes! If you have at least one working key, you can drive to our storefront at 208 Thompson Ln in Nashville ($0 walk-in service call fee) and get a duplicate key made while you wait."
         }
       }
     ]
@@ -526,27 +526,27 @@ const bmwModels = [
           
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-500 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               Can you make a BMW key if all keys are lost?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Yes! We decode the mechanical door lock cylinder with specialized Lishi tools and program brand-new smart proximity keys directly to your BMW's CAS, FEM, or BDC immobilizer module on-site. No towing is required.
+              Yes! We decode the mechanical door lock cylinder with specialized Lishi tools and program brand-new smart proximity keys directly to your BMW's EWS, CAS1–CAS4+, FEM, or BDC immobilizer module on-site (and order 2020–2026 keys by VIN at our shop). No towing to the dealership is required.
             </p>
           </div>
 
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-500 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               How much do I save compared to the BMW dealer?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Dealerships typically charge $650 to $1,200+ plus towing and make you wait over a week. Armstrong Locksmith provides same-day on-site service, typically saving customers $300 to $650.
+              BMW dealerships typically charge $650 to $1,200+ plus mandatory towing fees and require a 7 to 10-day wait. Armstrong Locksmith provides same-day on-site BMW key replacement, typically saving customers $300 to $650 with upfront pricing.
             </p>
           </div>
 
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-500 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               Will Comfort Access push-to-start work?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -556,11 +556,11 @@ const bmwModels = [
 
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-500 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               Can I bring my BMW to your Thompson Ln shop?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Yes! If you have at least one working key, you can drive to our storefront at 208 Thompson Ln in Nashville and get a duplicate key made while you wait with no mobile dispatch fee.
+              Yes! If you have at least one working key, you can drive to our storefront at 208 Thompson Ln in Nashville ($0 walk-in service call fee) and get a duplicate key made while you wait.
             </p>
           </div>
 

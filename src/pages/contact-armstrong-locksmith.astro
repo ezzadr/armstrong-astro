@@ -123,7 +123,7 @@ const contactSchema = {
       </div>
 
       <!-- Twilio-Connected Contact & Dispatch Form -->
-      <div class="lg:col-span-7">
+      <div class="lg:col-span-7 order-first lg:order-none">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-amber-400/90 ring-4 ring-amber-400/20 text-slate-900 relative">
           <!-- Top Accent Banner -->
           <div class="absolute top-0 left-0 right-0 h-2 rounded-t-[5px] bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500"></div>
@@ -174,6 +174,7 @@ const contactSchema = {
                 <select 
                   id="contact-service" 
                   name="service" 
+                  aria-label="Select Locksmith Service"
                   tabindex="-1"
                   aria-hidden="true"
                   class="sr-only"
@@ -237,12 +238,16 @@ const contactSchema = {
               <input type="text" name="hp_leave_empty" id="contact-hp-leave-empty" tabindex="-1" autocomplete="off" value="" />
             </div>
 
+            <div id="contact-error-msg" role="alert" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-400 text-red-900 text-xs sm:text-sm font-semibold text-center">
+              We couldn’t send your message right now. Please call or text us directly at <a href="tel:6156258000" class="underline font-black text-red-950">(615) 625-8000</a>.
+            </div>
+
             <button 
               type="submit" 
               id="contact-submit-btn"
               class="w-full py-4 px-6 bg-gold-metallic hover:bg-amber-400 text-slate-950 font-black text-base uppercase tracking-wider shadow-xl transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 cursor-pointer border border-amber-300"
             >
-              <span>Send Message to Our Shop &rarr;</span>
+              <span>Send Message &rarr;</span>
             </button>
             <div class="text-xs text-slate-500 text-center font-medium">
               Sent directly to Rahim and our technicians at 208 Thompson Ln.
@@ -272,6 +277,7 @@ const contactSchema = {
     (function () {
       const form = document.getElementById('contact-page-form');
       const successMsg = document.getElementById('contact-success-msg');
+      const errorMsg = document.getElementById('contact-error-msg');
       const submitBtn = document.getElementById('contact-submit-btn');
       const serviceSelect = document.getElementById('contact-service');
       const serviceWrap = document.getElementById('contact-service-wrap');
@@ -323,6 +329,7 @@ const contactSchema = {
       if (form) {
         form.addEventListener('submit', async function (e) {
           e.preventDefault();
+          if (errorMsg) errorMsg.classList.add('hidden');
 
           if (serviceSelect && !serviceSelect.value) {
             if (serviceBtn) {
@@ -410,16 +417,18 @@ const contactSchema = {
                 });
               }
             } else {
+              if (errorMsg) errorMsg.classList.remove('hidden');
               if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = '<span>Send Message to On-Duty Locksmith &rarr;</span>';
+                submitBtn.innerHTML = '<span>Send Message &rarr;</span>';
               }
             }
           } catch (err) {
             console.error('Contact submission error:', err);
+            if (errorMsg) errorMsg.classList.remove('hidden');
             if (submitBtn) {
               submitBtn.disabled = false;
-              submitBtn.innerHTML = '<span>Send Message to On-Duty Locksmith &rarr;</span>';
+              submitBtn.innerHTML = '<span>Send Message &rarr;</span>';
             }
           }
         });

@@ -159,7 +159,7 @@ const baseBusinessSchema = {
     "https://www.google.com/maps?cid=12302076770882337028",
     "https://maps.apple.com/place?auid=10423668849052500220",
     "https://www.thumbtack.com/tn/nashville/locksmiths/armstrong-locksmith-inc/service/225574154156794931",
-    "https://www.facebook.com/armstrong.locksmith.nashville.tn/",
+    "https://www.facebook.com/Armstronglocksmithinc",
     "https://www.youtube.com/@Armstronglocksmithinc",
     "https://www.instagram.com/armstrong_locksmith_nashville",
     "https://www.tiktok.com/@armstronglocksmithinc",
@@ -239,18 +239,26 @@ const baseBusinessSchema = {
   "areaServed": [
     { "@type": "AdministrativeArea", "name": "Davidson County, Tennessee" },
     { "@type": "AdministrativeArea", "name": "Williamson County, Tennessee" },
-    { "@type": "City", "name": "Nashville" },
-    { "@type": "City", "name": "Brentwood" },
-    { "@type": "City", "name": "Franklin" },
-    { "@type": "City", "name": "Antioch" },
-    { "@type": "City", "name": "Donelson" },
-    { "@type": "City", "name": "Hermitage" },
-    { "@type": "City", "name": "Belle Meade" },
-    { "@type": "City", "name": "Green Hills" },
-    { "@type": "City", "name": "Oak Hill" },
-    { "@type": "City", "name": "Forest Hills" },
-    { "@type": "City", "name": "Nolensville" },
-    { "@type": "City", "name": "Berry Hill" }
+    { "@type": "City", "name": "Nashville", "postalCode": "37211" },
+    { "@type": "Place", "name": "West Nashville, Nashville, TN", "postalCode": "37209" },
+    { "@type": "Place", "name": "Sylvan Park, Nashville, TN", "postalCode": "37209" },
+    { "@type": "Place", "name": "The Nations, Nashville, TN", "postalCode": "37209" },
+    { "@type": "Place", "name": "12 South, Nashville, TN", "postalCode": "37212" },
+    { "@type": "Place", "name": "East Nashville, Nashville, TN", "postalCode": "37206" },
+    { "@type": "Place", "name": "Downtown Nashville, TN", "postalCode": "37203" },
+    { "@type": "Place", "name": "Bellevue, Nashville, TN", "postalCode": "37221" },
+    { "@type": "Place", "name": "Germantown, Nashville, TN", "postalCode": "37208" },
+    { "@type": "City", "name": "Brentwood", "postalCode": "37027" },
+    { "@type": "City", "name": "Franklin", "postalCode": "37064" },
+    { "@type": "City", "name": "Antioch", "postalCode": "37013" },
+    { "@type": "City", "name": "Donelson", "postalCode": "37214" },
+    { "@type": "City", "name": "Hermitage", "postalCode": "37076" },
+    { "@type": "City", "name": "Belle Meade", "postalCode": "37205" },
+    { "@type": "City", "name": "Green Hills", "postalCode": "37215" },
+    { "@type": "City", "name": "Oak Hill", "postalCode": "37220" },
+    { "@type": "City", "name": "Forest Hills", "postalCode": "37215" },
+    { "@type": "City", "name": "Nolensville", "postalCode": "37135" },
+    { "@type": "City", "name": "Berry Hill", "postalCode": "37204" }
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -360,6 +368,34 @@ const baseBusinessSchema = {
     }
   }
 };
+
+function normalizeSchemaItems(input: unknown): Record<string, any>[] {
+  if (!input) return [];
+  const list = Array.isArray(input) ? input : [input];
+  const out: Record<string, any>[] = [];
+  for (const item of list) {
+    if (!item || typeof item !== 'object') continue;
+    const obj = item as Record<string, any>;
+    if (Array.isArray(obj['@graph'])) {
+      out.push(...normalizeSchemaItems(obj['@graph']));
+    } else {
+      const { '@context': _ctx, ...rest } = obj;
+      out.push(rest);
+    }
+  }
+  return out;
+}
+
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": normalizeSchemaItems([
+    webSiteSchema,
+    webPageSchema,
+    ...(breadcrumb && canonical && canonical !== "/" ? [breadcrumbSchema] : []),
+    baseBusinessSchema,
+    ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []),
+  ]),
+};
 ---
 
 <!DOCTYPE html>
@@ -421,24 +457,8 @@ const baseBusinessSchema = {
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
   <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 
-  <!-- Sitewide WebSite Schema Entity Root -->
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(webSiteSchema)} />
-
-  <!-- WebPage Schema with Primary Image & Speakable for Google Rich Snippets -->
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(webPageSchema)} />
-
-  <!-- Universal BreadcrumbList Schema for Google Search Snippet Hierarchy (Requires >=2 items for validity) -->
-  {breadcrumb && canonical && canonical !== "/" && (
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
-  )}
-
-  <!-- Base Locksmith LocalBusiness Structured Data Schema with Entity Linking -->
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(baseBusinessSchema)} />
-
-  <!-- Page-Specific Additional Schema (Services, FAQs, Breadcrumbs, Articles) -->
-  {schema && (
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
-  )}
+  <!-- Consolidated Sitewide & Page JSON-LD Entity Graph -->
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schemaGraph)} />
 
 </head>
 <body class="bg-[#f8fafc] text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-900 overflow-x-hidden w-full max-w-full">

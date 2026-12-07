@@ -34,7 +34,7 @@ const initialReviews = (await getLiveReviews())
   <!-- ==================== HERO SECTION WITH REAL STOREFRONT IDENTITY ==================== -->
   <section class="relative z-20 overflow-hidden bg-showroom text-white pt-6 pb-10 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-b-2 border-amber-500/80 font-sans">
     <!-- Real Storefront Background Layer (Desktop only to guarantee 100/100 Mobile Speed; reveals 208 Thompson Ln behind quote card) -->
-    <img src="/shop-1200.webp" srcset="/shop-600.webp 600w, /shop-1200.webp 1200w" sizes="(min-width: 640px) 62vw, 1px" alt="Armstrong Locksmith walk-in storefront at 208 Thompson Ln in Nashville, TN" width="1200" height="1500" loading="lazy" decoding="async" class="hidden sm:block absolute inset-y-0 right-0 w-[62%] h-full object-cover object-center opacity-75 pointer-events-none" />
+    <img src="/shop-1200.webp" srcset="/shop-600.webp 600w, /shop-1200.webp 1200w" sizes="(min-width: 640px) 62vw, 1px" alt="Armstrong Locksmith walk-in storefront at 208 Thompson Ln in Nashville, TN" width="1200" height="1500" loading="eager" fetchpriority="high" decoding="async" class="hidden sm:block absolute inset-y-0 right-0 w-[62%] h-full object-cover object-center opacity-75 pointer-events-none" />
     <div class="hidden sm:block absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, #07152b 0%, #07152b 38%, rgba(7,21,43,0.88) 52%, rgba(7,21,43,0.40) 74%, rgba(7,21,43,0.22) 100%);"></div>
 
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center relative z-10">
@@ -67,28 +67,35 @@ const initialReviews = (await getLiveReviews())
           Armstrong Locksmith Inc is a family-owned local locksmith in Nashville, TN. Stop by our walk-in shop for key cutting and programming, or have our mobile van come to your car, home, or business. Upfront pricing before we start.
         </p>
 
-        <!-- Direct Action Buttons (Single-Line Text on Both Mobile & Desktop) -->
-        <div class="hidden md:flex md:flex-row items-center gap-3 pt-1">
+        <!-- Direct Action Buttons (Visible on Mobile & Desktop without overflow at 375px) -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3 pt-1">
           <!-- Primary Call Button -->
           <a 
             href="tel:6156258000" 
-            class="px-2.5 sm:px-5 xl:px-7 py-3 sm:py-3.5 bg-gold-metallic text-slate-950 font-black text-[11px] sm:text-sm xl:text-base uppercase tracking-wide sm:tracking-wider rounded flex items-center justify-center gap-1.5 sm:gap-2 shadow-xl transition active:scale-[0.98] border-b-2 border-amber-600 cursor-pointer whitespace-nowrap"
+            class="col-span-2 sm:col-span-1 px-4 sm:px-5 xl:px-7 py-3 sm:py-3.5 bg-gold-metallic text-slate-950 font-black text-xs sm:text-sm xl:text-base uppercase tracking-wider rounded flex items-center justify-center gap-2 shadow-xl transition active:scale-[0.98] border-b-2 border-amber-600 cursor-pointer whitespace-nowrap"
           >
-            <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5 text-slate-950 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.2-.2 1 .4 2.1.6 3.2.6.7 0 1.2.5 1.2 1.2V20c0 .7-.5 1.2-1.2 1.2C10.9 21.2 2.8 13.1 2.8 3.2 2.8 2.5 3.3 2 4 2h3.2c.7 0 1.2.5 1.2 1.2 0 1.1.2 2.2.6 3.2.1.4 0 .9-.2 1.2L6.6 10.8Z"/></svg>
-            <span class="sm:hidden">(615) 625-8000</span>
-            <span class="hidden sm:inline">CALL (615) 625-8000</span>
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-950 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.2-.2 1 .4 2.1.6 3.2.6.7 0 1.2.5 1.2 1.2V20c0 .7-.5 1.2-1.2 1.2C10.9 21.2 2.8 13.1 2.8 3.2 2.8 2.5 3.3 2 4 2h3.2c.7 0 1.2.5 1.2 1.2 0 1.1.2 2.2.6 3.2.1.4 0 .9-.2 1.2L6.6 10.8Z"/></svg>
+            <span>CALL (615) 625-8000</span>
           </a>
 
           <!-- Storefront Directions Button (Single-Line High-Contrast White Button) -->
           <a 
             href="/nashville-locksmith-storefront/" 
-            class="px-2.5 sm:px-5 xl:px-6 py-3 sm:py-3.5 bg-white hover:bg-amber-50 text-[#07152b] font-black text-[11px] sm:text-sm xl:text-base uppercase tracking-wide sm:tracking-wider rounded flex items-center justify-center gap-1.5 sm:gap-2 border-2 border-amber-400 shadow-xl transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+            class="px-2.5 sm:px-5 xl:px-6 py-2.5 sm:py-3.5 bg-white hover:bg-amber-50 text-[#07152b] font-black text-[11px] sm:text-sm xl:text-base uppercase tracking-wide sm:tracking-wider rounded flex items-center justify-center gap-1.5 sm:gap-2 border-2 border-amber-400 shadow-xl transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
           >
             <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5Z"/>
             </svg>
-            <span class="sm:hidden">Visit Our Shop</span>
+            <span class="sm:hidden">Walk-In Shop</span>
             <span class="hidden sm:inline">Visit Our Walk-In Shop</span>
+          </a>
+
+          <!-- Mobile / Tablet Jump to Price Quote Form -->
+          <a 
+            href="#quote-form-section" 
+            class="lg:hidden px-2.5 sm:px-5 py-2.5 sm:py-3.5 bg-slate-900/90 hover:bg-slate-800 text-amber-300 font-black text-[11px] sm:text-sm uppercase tracking-wide sm:tracking-wider rounded flex items-center justify-center gap-1.5 border border-amber-400/60 shadow-xl transition active:scale-[0.98] cursor-pointer whitespace-nowrap"
+          >
+            <span>Get Price Quote &darr;</span>
           </a>
         </div>
 
@@ -124,6 +131,7 @@ const initialReviews = (await getLiveReviews())
               <select 
                 id="quote-service" 
                 name="service" 
+                aria-label="Select Locksmith Service"
                 tabindex="-1"
                 aria-hidden="true"
                 class="sr-only"
@@ -643,7 +651,7 @@ const initialReviews = (await getLiveReviews())
             </div>
             <h3 class="text-lg font-bold text-[#0f274a] mb-2">Car &amp; House Lockouts</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-              Locked your keys inside your car, truck, or house? Our vans come out across Nashville and unlock your door cleanly without scratching your paint.
+              Locked your keys inside your car, truck, or house? Our vans come out across Nashville and open your door cleanly without scratching your paint.
             </p>
             <div class="flex flex-wrap gap-1.5 mb-5">
               <a href="/emergency-car-lockout/" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-[#0f274a] hover:text-white text-slate-800 font-semibold text-xs transition">Emergency Car Lockout</a>

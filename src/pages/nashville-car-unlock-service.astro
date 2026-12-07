@@ -49,12 +49,24 @@ const faqSchema = {
 
 const serviceSchema = {
   "@context": "https://schema.org",
-  "@type": "Service",
+  "@type": ["Product", "Service"],
   "@id": "https://armstronglocksmithinc.com/nashville-car-unlock-service/#service",
   "name": "Nashville Car Unlock & Vehicle Lockout Service",
+  "serviceType": "Car Unlock & Lockout Service",
   "provider": { "@id": "https://armstronglocksmithinc.com/#locksmith" },
   "areaServed": "Nashville, TN, Brentwood, TN, Franklin, TN, Antioch, TN, Donelson, TN",
-  "description": "Professional mobile automotive lock picking and vehicle unlocking across Greater Nashville with zero body or electrical damage."
+  "description": "Professional mobile automotive lock picking and vehicle unlocking across Greater Nashville with zero body or electrical damage.",
+  "image": "https://armstronglocksmithinc.com/images/sako-armstrong-locksmith-technecian-unlocking-a-car-scaled.jpg",
+  "brand": { "@type": "Brand", "name": "Armstrong Locksmith" },
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "USD",
+    "lowPrice": "65",
+    "highPrice": "125",
+    "priceValidUntil": "2027-12-31",
+    "availability": "https://schema.org/InStock",
+    "seller": { "@id": "https://armstronglocksmithinc.com/#locksmith" }
+  }
 };
 ---
 
@@ -218,9 +230,11 @@ const serviceSchema = {
           <div class="w-12 h-12 rounded-xl bg-red-100 text-red-800 flex items-center justify-center text-base mb-4 font-black">
             03
           </div>
-          <h3 class="text-lg font-bold text-[#0f274a] font-heading font-black uppercase mb-2">Emergency Vehicle Lockout</h3>
+          <h3 class="text-lg font-bold text-[#0f274a] font-heading font-black uppercase mb-2">
+            <a href="/emergency-car-lockout/" class="hover:text-amber-700 transition">Emergency Vehicle Lockout</a>
+          </h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Child or pet locked inside, or vehicle running in gear. We treat these calls with the highest priority and send the nearest mobile technician straight to you.
+            Child or pet locked inside, or vehicle running in gear. Our <a href="/emergency-car-lockout/" class="font-bold text-[#0f274a] underline decoration-amber-500/60 underline-offset-2 hover:text-amber-700">emergency car lockout service</a> treats these calls with the highest priority and sends the nearest mobile technician straight to you.
           </p>
         </div>
 

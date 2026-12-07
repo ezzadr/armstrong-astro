@@ -12,7 +12,7 @@ const seoDescription = "Lost your Hyundai key in Nashville? We laser-cut blades 
 const hyundaiSchema = [
   {
     "@context": "https://schema.org",
-    "@type": "Service",
+    "@type": ["Product", "Service"],
     "@id": "https://armstronglocksmithinc.com/hyundai/#service",
     "serviceType": "Hyundai Car Key Replacement",
     "provider": { "@id": "https://armstronglocksmithinc.com/#locksmith" },
@@ -24,16 +24,13 @@ const hyundaiSchema = [
       "https://armstronglocksmithinc.com/images/2025-genesis-gv80-push-to-start-key-programming-nashville.jpg",
       "https://armstronglocksmithinc.com/images/Hyundai-car-key.png"
     ],
-    "brand": [
-      { "@type": "Brand", "name": "Hyundai" },
-      { "@type": "Brand", "name": "Genesis" }
-    ],
+    "brand": { "@type": "Brand", "name": "Hyundai" },
     "offers": {
       "@type": "AggregateOffer",
       "priceCurrency": "USD",
       "lowPrice": "145",
       "highPrice": "285",
-      "priceValidUntil": "2026-12-31",
+      "priceValidUntil": "2027-12-31",
       "availability": "https://schema.org/InStock",
       "seller": { "@id": "https://armstronglocksmithinc.com/#locksmith" }
     }
@@ -44,26 +41,34 @@ const hyundaiSchema = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Can you program Hyundai smart push-to-start keys on-site?",
+        "name": "Do you program Hyundai push-to-start smart fobs?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes! We carry OEM-quality Hyundai proximity smart fobs and connect directly to your vehicle's OBD2 diagnostic port to extract the security PIN and program the new key on-site with zero delay."
+          "text": "Yes! We cut and program OEM-quality proximity smart keys and flip remotes for all Hyundai and Genesis models on-site using dealer-level OBD2 diagnostic scanners."
         }
       },
       {
         "@type": "Question",
-        "name": "What if I lost all keys to my Hyundai?",
+        "name": "What if all keys to my Hyundai are lost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No problem and no towing required! We decode your door lock cylinder using Lishi decoding tools, laser-cut the emergency high-security metal blade, and program the transponder/smart remote on location."
+          "text": "No towing required! We decode the mechanical door lock cylinder with Lishi tools, laser-cut the emergency high-security metal blade, and program brand-new smart fobs from scratch on location."
         }
       },
       {
         "@type": "Question",
-        "name": "How much does a replacement Hyundai key cost compared to the dealership?",
+        "name": "How much do I save compared to the Hyundai dealer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Dealerships often charge $350 to $650+ plus towing fees and require a 5 to 7-day wait. Armstrong Locksmith provides same-day on-site replacement starting from $150-$280, saving you $150 to $350."
+          "text": "Dealerships typically charge $350 to $650+ plus towing fees and require a 5 to 7-day wait. Armstrong Locksmith provides same-day on-site replacement starting from $145 to $285, saving you $150 to $350."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I drive to your storefront on Thompson Ln?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! If you have a working key, bring your Hyundai to 208 Thompson Ln in Nashville ($0 walk-in service call fee) and get duplicate keys cut and programmed while you wait."
         }
       }
     ]
@@ -605,41 +610,41 @@ const hyundaiModels = [
           
           <div class="p-5 bg-slate-50 border border-slate-200 hover:border-amber-400 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-600 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               Do you program Hyundai push-to-start smart fobs?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Yes! We cut and program proximity smart keys and flip remotes for all Hyundai models on-site using dealer-level diagnostic scanners.
+              Yes! We cut and program OEM-quality proximity smart keys and flip remotes for all Hyundai and Genesis models on-site using dealer-level OBD2 diagnostic scanners.
             </p>
           </div>
 
           <div class="p-5 bg-slate-50 border border-slate-200 hover:border-amber-400 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-600 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               What if all keys to my Hyundai are lost?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              We decode the mechanical door lock cylinder with Lishi tools, laser-cut the emergency blade, and program brand new smart fobs from scratch without towing.
+              No towing required! We decode the mechanical door lock cylinder with Lishi tools, laser-cut the emergency high-security metal blade, and program brand-new smart fobs from scratch on location.
             </p>
           </div>
 
           <div class="p-5 bg-slate-50 border border-slate-200 hover:border-amber-400 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-600 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               How much do I save compared to the Hyundai dealer?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Dealerships typically charge $350 to $650+ plus towing and make you wait nearly a week. We offer same-day service saving you $150 to $350.
+              Dealerships typically charge $350 to $650+ plus towing fees and require a 5 to 7-day wait. Armstrong Locksmith provides same-day on-site replacement starting from $145 to $285, saving you $150 to $350.
             </p>
           </div>
 
           <div class="p-5 bg-slate-50 border border-slate-200 hover:border-amber-400 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-600 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               Can I drive to your storefront on Thompson Ln?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Yes! If you have a working key, bring your Hyundai to 208 Thompson Ln in Nashville and get duplicate keys cut and programmed while you wait.
+              Yes! If you have a working key, bring your Hyundai to 208 Thompson Ln in Nashville ($0 walk-in service call fee) and get duplicate keys cut and programmed while you wait.
             </p>
           </div>
 

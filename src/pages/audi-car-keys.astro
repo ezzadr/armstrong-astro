@@ -15,7 +15,7 @@ const seoDescription = `On-site Audi key replacement and smart fob programming i
 const audiSchema = [
   {
     "@context": "https://schema.org",
-    "@type": "Service",
+    "@type": ["Product", "Service"],
     "@id": "https://armstronglocksmithinc.com/audi-car-keys/#service",
     "serviceType": "Audi Car Key Replacement",
     "provider": { "@id": "https://armstronglocksmithinc.com/#locksmith" },
@@ -32,7 +32,7 @@ const audiSchema = [
       "priceCurrency": "USD",
       "lowPrice": "195",
       "highPrice": "395",
-      "priceValidUntil": "2026-12-31",
+      "priceValidUntil": "2027-12-31",
       "availability": "https://schema.org/InStock",
       "seller": { "@id": "https://armstronglocksmithinc.com/#locksmith" }
     }
@@ -54,15 +54,23 @@ const audiSchema = [
         "name": "Can you program Audi keys when all keys are lost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Even if you don't have a working original, our technicians use dealer-level OBD2 diagnostic equipment to extract CS/PIN security data from BCM2 and MQB immobilizers and generate new keys."
+          "text": "Yes. Even if you don't have a working original, our technicians use dealer-level OBD2 diagnostic equipment to extract CS/PIN security data from BCM2 and MQB immobilizers and generate new keys on-site."
         }
       },
       {
         "@type": "Question",
-        "name": "How much cheaper is Armstrong Locksmith than the Audi dealership?",
+        "name": "How much do I save compared to the Audi dealer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Audi dealerships often charge $700 to $1,200+ plus towing fees and require a 5 to 10-day backorder. Armstrong Locksmith provides same-day on-site service, typically saving customers $250 to $500 with transparent upfront pricing."
+          "text": "Audi dealerships typically charge $700 to $1,200+ plus towing fees and require a 5 to 10-day backorder. Armstrong Locksmith provides same-day on-site service, typically saving customers $250 to $500 with transparent upfront pricing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I bring my Audi to your Thompson Ln shop?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! If you have at least one working key, you can drive to our storefront at 208 Thompson Ln in Nashville ($0 walk-in service call fee) and get a duplicate key made while you wait."
         }
       }
     ]
@@ -616,41 +624,41 @@ const audiModels = [
           
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-500 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               Do you program Audi push-to-start smart fobs?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Yes! We cut and program proximity smart keys for all Audi A and Q series models directly on-site or at our storefront.
+              Yes! We cut and program proximity smart keys for all Audi A and Q series models directly on-site or at our 208 Thompson Ln storefront in Nashville.
             </p>
           </div>
 
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-500 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               Can you program Audi keys when all keys are lost?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Yes. Even if you don't have a working original, our technicians extract security PIN data from BCM2 and MQB immobilizers and generate new keys on-site.
+              Yes. Even if you don't have a working original, our technicians use dealer-level OBD2 diagnostic equipment to extract CS/PIN security data from BCM2 and MQB immobilizers and generate new keys on-site.
             </p>
           </div>
 
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-500 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               How much do I save compared to the Audi dealer?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Dealerships typically charge $700 to $1,200+ plus towing and make you wait over a week. Armstrong Locksmith provides same-day service saving customers $250 to $500.
+              Audi dealerships typically charge $700 to $1,200+ plus towing fees and require a 5 to 10-day backorder. Armstrong Locksmith provides same-day on-site service, typically saving customers $250 to $500 with transparent upfront pricing.
             </p>
           </div>
 
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-500 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               Can I bring my Audi to your Thompson Ln shop?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Yes! If you have at least one working key, you can drive to our storefront at 208 Thompson Ln in Nashville and get a duplicate key made while you wait.
+              Yes! If you have at least one working key, you can drive to our storefront at 208 Thompson Ln in Nashville ($0 walk-in service call fee) and get a duplicate key made while you wait.
             </p>
           </div>
 

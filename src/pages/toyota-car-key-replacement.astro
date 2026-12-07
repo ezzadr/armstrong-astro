@@ -15,7 +15,7 @@ const seoDescription = `Toyota car key replacement & smart fob programming in Na
 const toyotaSchema = [
   {
     "@context": "https://schema.org",
-    "@type": "Service",
+    "@type": ["Product", "Service"],
     "@id": "https://armstronglocksmithinc.com/toyota-car-key-replacement/#service",
     "serviceType": "Toyota Car Key Replacement",
     "provider": { "@id": "https://armstronglocksmithinc.com/#locksmith" },
@@ -36,7 +36,7 @@ const toyotaSchema = [
       "priceCurrency": "USD",
       "lowPrice": "145",
       "highPrice": "295",
-      "priceValidUntil": "2026-12-31",
+      "priceValidUntil": "2027-12-31",
       "availability": "https://schema.org/InStock",
       "seller": { "@id": "https://armstronglocksmithinc.com/#locksmith" }
     }
@@ -47,18 +47,18 @@ const toyotaSchema = [
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Can you program Toyota smart proximity keys on-site?",
+        "name": "Do you program Toyota push-to-start smart fobs?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes! We stock factory-grade smart key fobs for modern Toyota push-to-start models (including newer 8A/4A encrypted chips) and program them directly at your vehicle."
+          "text": "Yes! We stock factory-grade proximity smart keys for modern Toyota push-to-start models (including newer 8A/4A encrypted chips) and program them directly at your vehicle using OBD2 diagnostic tools."
         }
       },
       {
         "@type": "Question",
-        "name": "What happens if I lose all keys to my Toyota?",
+        "name": "What if all keys to my Toyota are lost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No towing is necessary! Our mobile van will come directly to your vehicle in Nashville, decode the lock with Lishi tools, laser-cut the emergency blade, and perform OBD2 immobilizer pairing on the spot."
+          "text": "No towing is necessary! Our mobile van comes directly to your vehicle in Nashville, decodes the mechanical door lock cylinder with Lishi tools, laser-cuts the emergency blade, and programs a brand-new smart key from scratch on location."
         }
       },
       {
@@ -66,7 +66,15 @@ const toyotaSchema = [
         "name": "How much do I save compared to the Toyota dealer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Toyota dealerships often charge $350 to $700+ plus towing fees and require a several-day wait. Armstrong Locksmith provides same-day on-site service, typically saving customers $150 to $350."
+          "text": "Toyota dealerships typically charge $350 to $700+ plus towing fees and require a multi-day wait. Armstrong Locksmith provides same-day on-site service, typically saving customers $150 to $350."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I drive to your storefront on Thompson Ln?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! If you have a working key, bring your Toyota to 208 Thompson Ln in Nashville ($0 walk-in service call fee) and get duplicate keys cut and programmed while you wait."
         }
       }
     ]
@@ -307,7 +315,7 @@ const toyotaModels = [
             On-Site Toyota Highlander Hybrid Limited Smart Key Cut &amp; Programmed in Nashville
           </h2>
           <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-            When this <strong>Toyota Highlander Hybrid Limited</strong> owner in Davidson County needed a replacement proximity smart key, our mobile locksmith van pulled right up to the vehicle. First we unlocked the vehicle with our damage-free lockout tools and then we made a key for the door, which in this model is a laser key. Once we turned off the alarm with the mechanical key we just made, we reset the immobilizer for this vehicle and added a smart key and programmed it—plus she asked us to delete lost keys, which we did at no extra charge just to give her more peace of mind that her car won't be stolen by whoever might have the key.
+            When this <strong>Toyota Highlander Hybrid Limited</strong> owner in Davidson County needed a replacement proximity smart key, our mobile locksmith van pulled right up to the vehicle. First we unlocked the vehicle with our damage-free lockout tools and then we made a key for the door, which in this model is a laser key. Once we turned off the alarm with the mechanical key we just made, we reset the immobilizer for this vehicle and added a smart key and programmed it—plus she asked us to delete lost keys, which we did at no extra charge so she knows her car won't be stolen by anyone who might find the old key.
           </p>
           <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-bold text-slate-700">
             <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-lg">&#10003; All Highlander &amp; Grand Highlander Models Up to 2026</span>
@@ -513,41 +521,41 @@ const toyotaModels = [
           
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-500 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               Do you program Toyota push-to-start smart fobs?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Yes! We cut and program proximity smart keys for all modern Toyota models on-site with OBD2 diagnostic tools.
+              Yes! We stock factory-grade proximity smart keys for modern Toyota push-to-start models (including newer 8A/4A encrypted chips) and program them directly at your vehicle using OBD2 diagnostic tools.
             </p>
           </div>
 
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-500 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               What if all keys to my Toyota are lost?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              We decode the mechanical door lock cylinder with Lishi tools, laser-cut the emergency blade, and program a brand new smart key from scratch on location.
+              No towing is necessary! Our mobile van comes directly to your vehicle in Nashville, decodes the mechanical door lock cylinder with Lishi tools, laser-cuts the emergency blade, and programs a brand-new smart key from scratch on location.
             </p>
           </div>
 
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-500 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               How much do I save compared to the Toyota dealer?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Dealerships typically charge $350 to $700+ plus towing and make you wait nearly a week. We offer same-day service saving you $150 to $350.
+              Toyota dealerships typically charge $350 to $700+ plus towing fees and require a multi-day wait. Armstrong Locksmith provides same-day on-site service, typically saving customers $150 to $350.
             </p>
           </div>
 
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2 flex items-center gap-2">
-              <span class="text-amber-500 font-black">Q:</span>
+              <span class="text-amber-700 font-black">Q:</span>
               Can I drive to your storefront on Thompson Ln?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Yes! If you have a working key, bring your Toyota to 208 Thompson Ln in Nashville and get duplicate keys cut and programmed while you wait.
+              Yes! If you have a working key, bring your Toyota to 208 Thompson Ln in Nashville ($0 walk-in service call fee) and get duplicate keys cut and programmed while you wait.
             </p>
           </div>
 

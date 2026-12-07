@@ -13,7 +13,7 @@ const seoDescription = "Bentley Continental GT, Flying Spur & Bentayga key cutti
 const bentleySchema = [
   {
     "@context": "https://schema.org",
-    "@type": "Service",
+    "@type": ["Product", "Service"],
     "@id": "https://armstronglocksmithinc.com/bentley-key-replacement/#service",
     "name": "Bentley & Exotic Car Key Replacement Nashville",
     "serviceType": "Bentley & Exotic Car Key Replacement",
@@ -21,20 +21,13 @@ const bentleySchema = [
     "areaServed": ["Nashville", "Brentwood", "Franklin", "Belle Meade", "Green Hills", "Forest Hills", "Williamson County"],
     "description": "On-site and in-shop Bentley Continental GT, Flying Spur, Bentayga, Maserati, Ferrari, Lamborghini, Rolls-Royce, and Porsche key cutting and immobilizer programming in Nashville, TN.",
     "image": "https://armstronglocksmithinc.com/images/Maserati-key-cut-and-programmed--scaled.jpg",
-    "brand": [
-      { "@type": "Brand", "name": "Bentley" },
-      { "@type": "Brand", "name": "Maserati" },
-      { "@type": "Brand", "name": "Ferrari" },
-      { "@type": "Brand", "name": "Lamborghini" },
-      { "@type": "Brand", "name": "Rolls-Royce" },
-      { "@type": "Brand", "name": "Porsche" }
-    ],
+    "brand": { "@type": "Brand", "name": "Bentley" },
     "offers": {
       "@type": "AggregateOffer",
       "priceCurrency": "USD",
       "lowPrice": "250",
       "highPrice": "650",
-      "priceValidUntil": "2026-12-31",
+      "priceValidUntil": "2027-12-31",
       "availability": "https://schema.org/InStock",
       "seller": { "@id": "https://armstronglocksmithinc.com/#locksmith" }
     }
@@ -377,7 +370,7 @@ const bentleySchema = [
                 </tr>
                 <tr class="hover:bg-slate-50">
                   <td class="py-3 px-4 font-bold text-[#0f274a]">Maserati, Ferrari, Lamborghini &amp; Rolls-Royce</td>
-                  <td class="py-3 px-4">Exotic EEPROM/immobilizer &amp; precision laser blade cutting</td>
+                  <td class="py-3 px-4">Exotic EEPROM/immobilizer &amp; high-security laser blade cutting</td>
                   <td class="py-3 px-4">Direct service by Master Locksmith Rahim (20+ years hands-on experience)</td>
                 </tr>
               </tbody>

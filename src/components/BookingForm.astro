@@ -3,7 +3,7 @@
 ---
 
 <div class="booking-dispatch-container">
-  <header class="topbar">
+  <div class="topbar">
     <div class="brand">
       <img src="/logo.webp" alt="Armstrong Locksmith" width="64" height="64" loading="eager" />
       <div>
@@ -11,7 +11,7 @@
         <span>Armstrong Locksmith</span>
       </div>
     </div>
-  </header>
+  </div>
 
   <div class="shell">
     <ol class="progress" id="booking-progress-bar" aria-label="Booking progress">
@@ -43,7 +43,7 @@
 
       <!-- STEP 1: SERVICE SELECTION -->
       <section class="step" data-step="1">
-        <h1 class="question">What service do you need?</h1>
+        <h2 class="question">What service do you need?</h2>
         <div class="services">
           <label class="service">
             <input type="radio" name="service_type" value="Automotive Locksmith" data-category="automotive" required />
@@ -86,7 +86,7 @@
           <button class="arrow" type="button" data-later aria-label="Later dates">›</button>
         </div>
         <div class="native-date">
-          <input id="preferred_date" name="preferred_date" type="date" value="" />
+          <input id="preferred_date" name="preferred_date" type="date" value="" aria-label="Preferred Service Date" />
         </div>
         <p class="local-time">Times are shown in Nashville local time.</p>
         <p class="time-title">Select a preferred arrival window</p>
@@ -243,9 +243,9 @@
     </form>
   </div>
 
-  <footer class="footer">
+  <div class="footer">
     Powered by <strong>Armstrong Locksmith</strong>
-  </footer>
+  </div>
 </div>
 
 <script is:inline>
@@ -499,7 +499,7 @@
     const errName = null;
     const errPhone = null;
     const serviceInput = { get value() { return checked('service_type')?.value || 'Locksmith'; } };
-    const locationInput = { get value() { return 'Nashville'; } };
+    const locationInput = { get value() { return value('city') || 'Nashville'; } };
     const timeInput = { get value() { return getTimeWindowText(); } };
     const photoIn = { files: [] };
     const updateStepper = stage => { if (stage === 4 && typeof window !== 'undefined' && typeof window.gtag === 'function') { window.gtag('event', 'conversion', { send_to: 'AW-10794342610/ZSBoCKzJ-uwZENKxkpso' }); } show(stage === 4 ? 5 : stage); };
@@ -542,12 +542,20 @@
         const loc = locationInput ? locationInput.value : 'Nashville';
         const d = dateInput ? dateInput.value : 'Today';
         const t = timeInput ? timeInput.value : 'ASAP';
-        const addr = document.getElementById('service_address')?.value || document.getElementById('cust_address')?.value || '';
-        const notes = document.getElementById('cust_notes')?.value || '';
+        const addr = (document.getElementById('service_address')?.value || document.getElementById('cust_address')?.value || '').trim();
+        const emailVal = (document.getElementById('email')?.value || '').trim();
+        const cityVal = (document.getElementById('city')?.value || '').trim();
+        const zipVal = (document.getElementById('postal_code')?.value || '').trim();
+        const prefEl = typeof form !== 'undefined' && form.querySelector ? form.querySelector('[name="contact_preference"]:checked') : (document.querySelector ? document.querySelector('[name="contact_preference"]:checked') : null);
+        const prefVal = (prefEl?.value || '').trim();
         const photoFile = photoIn?.files?.[0]?.name ? `Attached Photo: ${photoIn.files[0].name}` : '';
 
         const fullService = `${s} [${loc} • ${d} • ${t}]`;
-        const detailsStr = [addr ? `Location: ${addr}` : '', notes ? `Details: ${notes}` : '', photoFile].filter(Boolean).join(' | ');
+        const detailsStr = [addr ? `Location: ${addr}` : '', photoFile].filter(Boolean).join(' | ');
+        const fullAddr = [addr, cityVal || (addr || zipVal ? loc : ''), zipVal ? `TN ${zipVal}` : ''].filter(Boolean).join(', ');
+        const contactDetailsStr = [fullAddr ? `Location: ${fullAddr}` : '', prefVal ? `Preferred Contact: ${prefVal}` : '', photoFile].filter(Boolean).join(' | ');
+        const notesLoc = [cityVal || loc, zipVal].filter(Boolean).join(' ');
+        const contactNotesStr = [`Online Booking Request [${notesLoc}]`, prefVal ? `Preferred Contact: ${prefVal}` : ''].filter(Boolean).join(' • ');
 
         const safeFormStartedAt = Math.min(formStartedAt, Math.floor(Date.now() / 1000) - 8);
 
@@ -602,8 +610,9 @@
             name: name,
             phone: phone,
             service: fullService,
-            details: detailsStr || 'Website Booking',
-            notes: `Online Booking Request [${loc}]`,
+            details: contactDetailsStr || detailsStr || 'Website Booking',
+            notes: contactNotesStr,
+            email: emailVal,
             company_website: ''
           })
         }).catch(err => {

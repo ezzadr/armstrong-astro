@@ -31,7 +31,7 @@ const shopPlace = {
 const dodgeRamSchema = [
   {
     "@context": "https://schema.org",
-    "@type": "Service",
+    "@type": ["Product", "Service"],
     "@id": "https://armstronglocksmithinc.com/dodge-ram-car-key-replacement/#service",
     "serviceType": "Dodge & RAM Car Key Replacement",
     "provider": { "@id": "https://armstronglocksmithinc.com/#locksmith" },
@@ -43,17 +43,13 @@ const dodgeRamSchema = [
       "https://armstronglocksmithinc.com/images/2011-dodge-ram-fobik-key-replacement-nashville-shop.jpg",
       "https://armstronglocksmithinc.com/images/2011-dodge-ram-fobik-remote-key-programmed-nashville.jpg"
     ],
-    "brand": [
-      { "@type": "Brand", "name": "RAM" },
-      { "@type": "Brand", "name": "Dodge" },
-      { "@type": "Brand", "name": "Jeep" }
-    ],
+    "brand": { "@type": "Brand", "name": "Dodge & RAM" },
     "offers": {
       "@type": "AggregateOffer",
       "priceCurrency": "USD",
       "lowPrice": "120",
       "highPrice": "295",
-      "priceValidUntil": "2026-12-31",
+      "priceValidUntil": "2027-12-31",
       "availability": "https://schema.org/InStock",
       "seller": { "@id": "https://armstronglocksmithinc.com/#locksmith" }
     }
@@ -386,7 +382,7 @@ const dodgeRamModels = [
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs font-bold text-slate-700">
             <div class="flex flex-wrap items-center gap-2">
               <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-lg">&#10003; All Jeep, Dodge &amp; RAM Models Up to 2026</span>
-              <span class="bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1.5 rounded-lg">&#10003; Starting From $175+</span>
+              <span class="bg-slate-100 text-slate-800 border border-slate-200 px-3 py-1.5 rounded-lg">&#10003; Starting From $120+</span>
             </div>
             <a href="https://youtu.be/WPBzqzVaMMQ" target="_blank" rel="noopener noreferrer" class="text-red-600 hover:text-red-700 inline-flex items-center gap-1 font-extrabold">
               <span>Watch on YouTube &rarr;</span>

@@ -154,7 +154,7 @@ const yearRanges = [
         <div class="p-4 bg-white/5 border border-white/10 space-y-1.5">
           <div id="est-col2-label" class="text-[11px] font-black uppercase tracking-wider text-emerald-400">Starting Price &amp; Savings</div>
           <p id="est-savings-desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium">
-            Starts from $175 and up — saving you $150 to $400 vs. the dealership with no tow fee.
+            Starts at $95+ for transponder keys and $145+ for smart fobs — 40% to 60% below Nashville dealership quotes, with zero towing.
           </p>
         </div>
 
@@ -303,8 +303,8 @@ const yearRanges = [
       }
 
       // 3. ALL KEYS LOST or ADD A SPARE KEY
-      const euroPriceText = `Each vehicle is different, but European keys start from $350 and up — saving you $250 to $600+ compared to dealership prices and towing.`;
-      const standardPriceText = `Each vehicle is different, but keys for ${make} start from $175 and up — saving most drivers $150 to $350+ compared to the dealership with no tow truck needed.`;
+      const euroPriceText = `Each vehicle is different, but European keys start from $180 and up — 40% to 60% below Nashville dealership quotes, with zero towing.`;
+      const standardPriceText = `Each vehicle is different, but keys for ${make} start at $95+ for chipped transponder keys, $120+ for remote head keys, and $145+ for push-to-start smart fobs — 40% to 60% below Nashville dealership quotes, with zero towing.`;
 
       // --- MERCEDES-BENZ ---
       if (m === 'mercedes-benz') {
@@ -315,7 +315,7 @@ const yearRanges = [
           }
           if (col2Label) col2Label.textContent = "Is It a 2014 or Older Model?";
           if (savingsDesc) {
-            savingsDesc.textContent = `If your Mercedes is a 2000 to 2014 model, we CAN make your key (both All Keys Lost and Spare Key) starting from $350 and up — switch Step 2 above to 2010–2015 or 2000–2009.`;
+            savingsDesc.textContent = `If your Mercedes is a 2000 to 2014 model, we CAN make your key (both All Keys Lost and Spare Key) starting from $225 and up — switch Step 2 above to 2010–2015 or 2000–2009.`;
           }
           if (col3Label) col3Label.textContent = "Locked Key Inside or Broken Shell?";
           if (dispatchDesc) {
@@ -336,7 +336,9 @@ const yearRanges = [
           if (techDesc) {
             techDesc.textContent = `Yes — from 2000 to 2014, we do both All Keys Lost and spare keys for Mercedes-Benz. (Note: 2015 and newer Mercedes models must go through the dealership.)`;
           }
-          if (savingsDesc) savingsDesc.textContent = euroPriceText;
+          if (savingsDesc) {
+            savingsDesc.textContent = `Each 2000–2014 Mercedes-Benz is different, but FBS3 chrome smart keys start from $225 and up — 40% to 60% below Nashville dealership quotes, with zero towing.`;
+          }
           if (dispatchDesc) {
             dispatchDesc.textContent = `We can make and program your 2000–2014 Mercedes key at our 208 Thompson Ln locksmith shop, or send our mobile locksmith van out to your vehicle.`;
           }
@@ -443,7 +445,11 @@ const yearRanges = [
         if (techDesc) {
           techDesc.textContent = `Yes — we cover all ${displayName} models up to 2026 for both All Keys Lost and adding a spare smart key.`;
         }
-        if (savingsDesc) savingsDesc.textContent = euroPriceText;
+        if (savingsDesc) {
+          savingsDesc.textContent = m === 'land rover'
+            ? `Each Range Rover & Land Rover is different, but smart proximity keys start from $350 and up — 40% to 60% below Nashville dealership quotes, with zero towing.`
+            : euroPriceText;
+        }
         if (dispatchDesc) {
           dispatchDesc.textContent = situation === 'spare'
             ? `Pull up to our walk-in locksmith shop at 208 Thompson Ln with your ID and registration, or have our mobile locksmith van come to you.`
@@ -452,7 +458,7 @@ const yearRanges = [
         return;
       }
 
-      // --- ALL AMERICAN, JAPANESE & KOREAN MAKES (No year limits, up to 2026, Shop & Mobile, $175+) ---
+      // --- ALL AMERICAN, JAPANESE & KOREAN MAKES (No year limits, up to 2026, Shop & Mobile, $95+) ---
       setBadge('green', `Yes — All ${make} Years Covered Up to 2026`);
       if (techDesc) {
         if (m === 'ford' || m === 'lincoln') {

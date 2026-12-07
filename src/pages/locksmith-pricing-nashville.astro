@@ -57,7 +57,7 @@ const autoPricing = [
     href: "/european-car-key-specialist/",
     price: "$180+",
     badge: "Dealer Alternative",
-    note: "BMW (CAS/FEM/BDC), Mercedes-Benz (EIS/FBS3/FBS4), Audi, Volvo (up to 2026), Land Rover, Porsche, Bentley key generation."
+    note: "BMW (CAS/FEM/BDC), Mercedes-Benz (EIS/EZS & FBS3 (2000–2014)), Audi, Volvo (up to 2026), Land Rover, Porsche, Bentley key generation."
   },
   {
     name: "All Keys Lost (Originated at Vehicle)",
@@ -288,7 +288,7 @@ const pricingSchema = [
         "name": "What payment methods do you accept?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "We accept all major credit cards (Visa, MasterCard, American Express, Discover), Apple Pay, Google Pay, debit cards, cash, and commercial invoicing for approved business accounts."
+          "text": "We accept all major credit cards (Visa, MasterCard, American Express, Discover), Apple Pay, Google Pay, debit cards, Zelle, Venmo, Square Cash App, and PayPal, plus cash and commercial invoicing for approved business accounts."
         }
       }
     ]
@@ -637,30 +637,44 @@ const pricingSchema = [
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="p-5 bg-white border border-slate-200 space-y-2">
-            <h3 class="font-bold text-[#0f274a] text-sm sm:text-base">Why do prices say "starting at"?</h3>
+            <h3 class="font-bold text-[#0f274a] text-sm sm:text-base">Why do your prices say 'starting at'?</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Every lock and vehicle keyway differs. A standard domestic key requires basic cutting, while an encrypted European smart fob requires diagnostic computer sync. When you call, we ask for your vehicle year/make/model to give you an exact, firm price before our van heads out.
+              Every vehicle year, key technology, and lock manufacturer is unique. A 2005 Ford key requires a basic mechanical cut and transponder chip, while a 2024 BMW requires high-security encrypted immobilizer pairing. When you call us, we ask for your vehicle year, make, and model to give you an exact, firm total quote before our van heads out.
             </p>
           </div>
 
           <div class="p-5 bg-white border border-slate-200 space-y-2">
-            <h3 class="font-bold text-[#0f274a] text-sm sm:text-base">How does your mobile service call work?</h3>
+            <h3 class="font-bold text-[#0f274a] text-sm sm:text-base">How does your service call fee work?</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              In-shop walk-ins have a <strong>$0 service call fee</strong> at our storefront. For mobile vans, service call rates depend on travel distance and time of day (standard hours vs. evening/weekend service). You receive a firm phone quote before we roll out.
+              If you visit our physical storefront at 208 Thompson Ln, there is a <strong>$0 service call fee</strong>—you pay only for keys, cutting, and hardware. For mobile on-site service, our service call fee varies depending on your travel distance from our shop and the time of call (standard hours vs. evening/weekend emergency). We provide an exact, firm total quote over the phone before our technician heads out.
             </p>
           </div>
 
           <div class="p-5 bg-white border border-slate-200 space-y-2">
-            <h3 class="font-bold text-[#0f274a] text-sm sm:text-base">How much do I save compared to dealerships?</h3>
+            <h3 class="font-bold text-[#0f274a] text-sm sm:text-base">How does your pricing compare to the car dealership?</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Most customers save 40% to 60% compared to dealership key replacement quotes. You also skip the $150+ flatbed tow fee and the typical 3-to-7 day dealership delay because we cut and program the key on-site.
+              Dealerships often charge $400 to $900+ for replacement smart keys, require you to pay $100–$200 for flatbed towing, and make you wait 5 to 10 business days for key delivery. Armstrong Locksmith comes directly to your driveway or parking spot with dealer-level diagnostic equipment, saving you 40% to 60% with same-day on-site delivery.
+            </p>
+          </div>
+
+          <div class="p-5 bg-white border border-slate-200 space-y-2">
+            <h3 class="font-bold text-[#0f274a] text-sm sm:text-base">How can I avoid cheap '$15 locksmith' scams in Nashville?</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Out-of-state call centers place Google Ads advertising fake '$15' or '$19' service fees. Once on-site, untrained subcontractors drill out working locks and bill victims $250 to $450. Always verify a real physical Nashville address (like our shop at 208 Thompson Ln) and insist on a firm phone total before dispatch.
+            </p>
+          </div>
+
+          <div class="p-5 bg-white border border-slate-200 space-y-2">
+            <h3 class="font-bold text-[#0f274a] text-sm sm:text-base">Do you provide written or firm estimates before starting work?</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Yes, 100%. We provide upfront pricing over the phone and confirm all costs in person before touching your vehicle or locks. There are never surprise fees or hidden add-ons.
             </p>
           </div>
 
           <div class="p-5 bg-white border border-slate-200 space-y-2">
             <h3 class="font-bold text-[#0f274a] text-sm sm:text-base">What payment methods do you accept?</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              We accept Visa, MasterCard, Discover, American Express, Apple Pay, Google Pay, debit cards, cash, and commercial net-30 billing for approved commercial accounts.
+              We accept all major credit cards (Visa, MasterCard, American Express, Discover), Apple Pay, Google Pay, debit cards, Zelle, Venmo, Square Cash App, and PayPal, plus cash and commercial invoicing for approved business accounts.
             </p>
           </div>
         </div>

@@ -208,7 +208,7 @@ starter.
 ### 4D. Deep Technical Specialties & Hardware We Work On
 - **European & Luxury Automotive Keys (Rahim's Specialty)**:
   - **BMW & MINI**: `CAS1–CAS4+`, `FEM/BDC`, `EWS` immobilizer systems, smart proximity fobs, and high-security laser key cutting (`/bmw/`).
-  - **Mercedes-Benz & Sprinter**: `FBS3/FBS4` support, `EIS/EZS` electronic ignition switch programming, `ESL/ELV` steering lock repair/emulation, `Keyless-Go` smart fobs (`/mercedes-benz/`).
+  - **Mercedes-Benz & Sprinter**: 2000–2014 FBS3 support (2015+ FBS4 Mercedes is dealership-only), `EIS/EZS` electronic ignition switch programming, `ESL/ELV` steering lock repair/emulation, `Keyless-Go` smart fobs (`/mercedes-benz/`).
   - **Audi & Volkswagen**: `BCM2` and `MQB` platform smart keys, flip keys, and all-keys-lost programming (`/audi-car-keys/`, `/audi-q3-key-replacement/`).
   - **Volvo**: Push-to-start smart fobs and high-security keys for **all Volvo models up to 2026**, including `XC90`, `XC60`, `XC40`, `S60`, `S90`, `V60`, `V90` (`/volvo-car-key-replacement/`).
   - **Land Rover & Range Rover**: `KVM/RFA` module programming and smart proximity fobs for Range Rover, Sport, Velar, Evoque, Discovery, Defender (`/land-rover-key-replacement-in-nashville-tn-armstrong-locksmith-inc/`).

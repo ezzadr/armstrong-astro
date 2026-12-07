@@ -157,6 +157,42 @@ const serviceAreas = [
     features: ["Mortise & Deadbolt Rekeying", "Car Key & Fob Replacement", "Vehicle & House Lockouts"]
   },
   {
+    name: "West Nashville, Sylvan Park & The Nations",
+    county: "davidson",
+    zips: "37209",
+    tag: "Car Keys, Fobs & Home Rekeys",
+    desc: "Mobile locksmith service across Charlotte Pike, 51st Ave N, Murphy Rd, Sylvan Park, and The Nations — mobile car key cutting, push-to-start fobs, damage-free car unlocks, residential lock rekeying, and keypad deadbolts.",
+    features: ["Mobile Car Keys & Push-to-Start Fobs", "Residential Rekeying & Keypad Deadbolts", "Damage-Free Car Unlocks"],
+    blogHref: "/blog/residential-front-door-handleset-deadbolt-upgrade-nashville/",
+    blogLabel: "Read our Nashville front door lock upgrade job →"
+  },
+  {
+    name: "12 South, Hillsboro Village & Belmont",
+    county: "davidson",
+    zips: "37212",
+    tag: "10 Min From Shop • Homes & Cars",
+    desc: "Ten minutes from our 208 Thompson Ln shop covering 12th Ave S, 21st Ave S, Belmont, and Wedgewood — bungalow and modern home rekeying, smart deadbolts, European and domestic car keys, and fast lockouts.",
+    features: ["Bungalow & Modern Home Rekeying", "Smart Keypad Deadbolts", "European & Domestic Car Keys"]
+  },
+  {
+    name: "Bellevue",
+    county: "davidson",
+    zips: "37221",
+    tag: "Hwy 70 S & Old Hickory Blvd",
+    desc: "Mobile locksmith vans covering One Bellevue Place, Hwy 70 S, Old Hickory Blvd, and Harpeth Valley — on-site car key replacement, push-to-start smart fobs, house lock rekeying, and damage-free lockouts.",
+    features: ["On-Site Car Key & Smart Fobs", "House Lock Rekeying & Deadbolts", "Vehicle & Home Lockouts"]
+  },
+  {
+    name: "Germantown & North Nashville",
+    county: "davidson",
+    zips: "37208",
+    tag: "Condos, Storefronts & Car Keys",
+    desc: "Fast mobile service along Rosa L Parks Blvd, Monroe St, Germantown, and MetroCenter — townhome and condo rekeys, commercial storefront keypad locks, and on-site mobile car key replacement.",
+    features: ["Townhome & Condo Rekeys", "Commercial Storefront Keypad Locks", "Mobile Car Keys & Smart Fobs"],
+    blogHref: "/blog/commercial-deadbolt-to-schlage-keypad-conversion-nashville/",
+    blogLabel: "Read our Nashville commercial keypad lock job →"
+  },
+  {
     name: "Franklin & Cool Springs",
     county: "williamson",
     zips: "37064, 37067, 37069",
@@ -198,15 +234,26 @@ const serviceAreasSchema = [
       { "@type": "City", "name": "Brentwood", "postalCode": "37027" },
       { "@type": "Place", "name": "Antioch, Nashville, TN", "postalCode": "37013" },
       { "@type": "Place", "name": "Hermitage, Nashville, TN", "postalCode": "37076" },
-      { "@type": "City", "name": "Nashville" },
+      { "@type": "City", "name": "Nashville", "postalCode": "37211" },
+      { "@type": "Place", "name": "West Nashville, Nashville, TN", "postalCode": "37209" },
+      { "@type": "Place", "name": "Sylvan Park, Nashville, TN", "postalCode": "37209" },
+      { "@type": "Place", "name": "The Nations, Nashville, TN", "postalCode": "37209" },
+      { "@type": "Place", "name": "12 South, Nashville, TN", "postalCode": "37212" },
+      { "@type": "Place", "name": "Hillsboro Village, Nashville, TN", "postalCode": "37212" },
+      { "@type": "Place", "name": "East Nashville, Nashville, TN", "postalCode": "37206" },
+      { "@type": "Place", "name": "Inglewood, Nashville, TN", "postalCode": "37216" },
+      { "@type": "Place", "name": "Downtown Nashville, TN", "postalCode": "37201" },
+      { "@type": "Place", "name": "Midtown & The Gulch, Nashville, TN", "postalCode": "37203" },
+      { "@type": "Place", "name": "Bellevue, Nashville, TN", "postalCode": "37221" },
+      { "@type": "Place", "name": "Germantown, Nashville, TN", "postalCode": "37208" },
       { "@type": "Place", "name": "Donelson, Nashville, TN", "postalCode": "37214" },
-      { "@type": "City", "name": "Oak Hill" },
-      { "@type": "City", "name": "Forest Hills" },
-      { "@type": "City", "name": "Belle Meade" },
+      { "@type": "City", "name": "Oak Hill", "postalCode": "37220" },
+      { "@type": "City", "name": "Forest Hills", "postalCode": "37215" },
+      { "@type": "City", "name": "Belle Meade", "postalCode": "37205" },
       { "@type": "Place", "name": "Green Hills, Nashville, TN", "postalCode": "37215" },
-      { "@type": "City", "name": "Berry Hill" },
-      { "@type": "City", "name": "Nolensville" },
-      { "@type": "City", "name": "Franklin" }
+      { "@type": "City", "name": "Berry Hill", "postalCode": "37204" },
+      { "@type": "City", "name": "Nolensville", "postalCode": "37135" },
+      { "@type": "City", "name": "Franklin", "postalCode": "37064" }
     ],
     "description": "Walk-in locksmith shop at 208 Thompson Ln and mobile locksmith vans providing car key replacement, smart fob programming, residential rekeying, commercial storefront locks, and lockout service across Brentwood (37027), Antioch (37013), Hermitage (37076), and Metro Nashville."
   },
@@ -274,7 +321,7 @@ const serviceAreasSchema = [
           Hermitage (37076) &darr;
         </a>
         <a href="#coverage-grid" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-slate-200 border border-white/15 transition">
-          All 10 Areas &darr;
+          All 14 Areas &darr;
         </a>
       </nav>
 
@@ -468,7 +515,7 @@ const serviceAreasSchema = [
             data-filter="all" 
             class="filter-btn active px-4 py-2 rounded-full text-xs font-bold transition border"
           >
-            All Areas (10)
+            All Areas (14)
           </button>
           <button 
             type="button" 

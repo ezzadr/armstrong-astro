@@ -17,7 +17,7 @@ Instead of towing her SUV, she called our shop at **(615) 625-8000** and we brou
 
 ## How We Unlocked the SUV, Cut the Laser Key, and Programmed the Smart Fob
 
-First we unlocked the vehicle with our damage-free lockout tools, and then we made a key for the door — which in this model is a laser key. Once we turned off the alarm with the mechanical key we just made, we reset the immobilizer for this vehicle and added a smart key and programmed it. Plus she asked us to delete lost keys, which we did at no extra charge just to give her more peace of mind that her car won't be stolen by whoever might have the key.
+First we unlocked the vehicle with our damage-free lockout tools, and then we made a key for the door — which in this model is a laser key. Once we turned off the alarm with the mechanical key we just made, we reset the immobilizer for this vehicle and added a smart key and programmed it. Plus she asked us to delete lost keys, which we did at no extra charge so she knows her car won't be stolen by anyone who might find the old key.
 
 Here is why each of those steps matters on a push-to-start [Toyota Highlander](/toyota-car-key-replacement/):
 
