@@ -118,7 +118,12 @@
 
 ## 4. Chronological Log of Major Website, SEO & Directory Work Completed
 
-### 2026-12-05 to 2026-12-06 — Post-Core-Update GSC Audit, GBP Cleanup & `20/20` Service Areas, `AGENTS.md` Rule 14 (`32225df5`), and 43-File Leads + Neighborhoods + FBS3 + Product Snippets Upgrade
+### 2026-12-06 (Late) — West Nashville / The Nations (`37209`) Residential Callan Lock Rekey Case Study (`feat/blog-west-nashville-37209-house-rekey`)
+- **Created [`src/content/blog/west-nashville-the-nations-37209-house-lock-rekey.md`](../src/content/blog/west-nashville-the-nations-37209-house-lock-rekey.md)** (`/blog/west-nashville-the-nations-37209-house-lock-rekey/`) + **12** geotagged `.jpg` & `-600`/`-900`/`-1200.webp` files in `public/images/`:
+  - Features Kawa's real residential move-in rekey of matte black **Callan** deadbolt & keyed entry knob hardware in **West Nashville / The Nations (`37209`)** with fresh matching keys cut on-site and zero customer street address published.
+  - Verified `npx astro build` (`60` pages), `tests/booking-photo.test.mjs` (`4/4` pass), and `375px` mobile browser preview (`0` horizontal overflow, all 3 job photos loaded, zero address leaks).
+
+### 2026-12-05 to 2026-12-06 — Post-Core-Update GSC Audit, GBP Cleanup & `20/20` Service Areas, `AGENTS.md` Rule 14 (`32225df5`), and 43-File Leads + Neighborhoods + FBS3 + Product Snippets Upgrade (`1093dda9` / CI `dea3f0aa`)
 - **Google Search Status & Search Console Read-Only Audit (`Dec 5, 2026`)**:
   - Confirmed **November 2026 Core Update** finished `2026-11-24 06:03 PST`, while Google preannounced the **December 2026 Core Update** (`Active` service notice since `Nov 24, 07:02 PST`).
   - **GSC 28-Day Growth (`Nov 7 – Dec 4` vs. `Oct 10 – Nov 6`)**: Clicks up **`+42` (`215 → 257`, `+19.5%`)**, impressions up **`+32,304` (`59.7K → 92K`, `+54%`)**; 3-month totals `727` clicks / `168,656` (`169K`) impressions / `5.2` avg pos; **`58` pages indexed** (`0` in `Discovered - currently not indexed`). Spotted `0` valid `Product snippets` after Wave 1 switched `@type` from `Product` to `Service`.
