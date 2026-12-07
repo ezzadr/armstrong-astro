@@ -5,221 +5,211 @@ import { getReviewStats } from '../lib/reviewStats.mjs';
 const { reviewCount } = await getReviewStats();
 
 const seoTitle = `Locksmith Brentwood, Antioch & Hermitage TN | 4.9★ (${reviewCount}+)`;
-const seoDescription = `Fast locksmith for Brentwood, Antioch & Hermitage TN from our 208 Thompson Ln Nashville shop. Car keys, smart fobs, lockouts & rekeys. Call (615) 625-8000.`;
-
-const priorityTowns = [
-  {
-    id: "brentwood",
-    city: "Brentwood, TN",
-    zip: "37027",
-    driveBadge: "10–15 Min South via I-65 & Franklin Rd",
-    corridors: "Maryland Farms, Old Hickory Blvd, Concord Rd, Wilson Pike, Murray Ln & Crockett Park",
-    summary: "Our 208 Thompson Ln shop sits straight north of Brentwood, so our mobile locksmith vans get to driveways and office parks across 37027 fast — or you can make the 10-minute drive up to our counter and skip the mobile trip fee.",
-    bullets: [
-      "On-site European & luxury smart key fobs (BMW, Mercedes-Benz, Audi, Range Rover, Volvo & Lexus) with zero towing",
-      "Full-house lock rekeying, Baldwin & Emtek hardware repair, and keypad deadbolt installation",
-      "Maryland Farms office suite rekeying, master key systems & commercial keypad locks"
-    ],
-    serviceLinks: [
-      { label: "European Car Keys", href: "/european-car-key-specialist/" },
-      { label: "Home & Office Rekey", href: "/nashville-rekey-service/" }
-    ],
-    caseStudies: [
-      { label: "Saved a Brentwood BMW owner $600+ on a smart key →", href: "/blog/how-we-saved-a-customer-over-600-on-a-bmw-key-replacement-in-brentwood-tn/" },
-      { label: "Toyota & Audi spare key fobs for a Brentwood family →", href: "/blog/toyota-and-audi-spare-key-fobs-brentwood-tn-nashville-shop/" }
-    ]
-  },
-  {
-    id: "antioch",
-    city: "Antioch, TN",
-    zip: "37013",
-    driveBadge: "10–15 Min Southeast via Nolensville Pike & I-24",
-    corridors: "Bell Rd, Antioch Pike, Hickory Hollow, Cane Ridge, Priest Lake & Harding Pl",
-    summary: "Antioch is right down Nolensville Pike and I-24 from our shop. When all your car keys are lost or locked inside, our mobile locksmith van cuts and programs keys right where your car is parked — or bring a working key to 208 Thompson Ln for lower in-shop duplicate pricing.",
-    bullets: [
-      "All-keys-lost car key replacement & push-to-start smart fobs (Toyota, Honda, Nissan, Ford, Chevy, Dodge/RAM, Hyundai & Kia)",
-      "Fast damage-free car unlocking, house lockouts, and worn ignition or door cylinder repair",
-      "House & townhome lock rekeying plus Adams Rite & Alarm Lock storefront hardware along Bell Rd and Nolensville Pike"
-    ],
-    serviceLinks: [
-      { label: "Car Key Replacement", href: "/car-key-replacement-nashville/" },
-      { label: "Car Lockout Service", href: "/emergency-car-lockout/" },
-      { label: "Commercial Locks", href: "/commercial-locksmith/" }
-    ],
-    caseStudies: [
-      { label: "South Nashville & 37211 commercial storefront deadlatch job →", href: "/blog/commercial-mortise-deadlatch-installation-lock-rekey-nashville-37211/" }
-    ]
-  },
-  {
-    id: "hermitage",
-    city: "Hermitage, TN",
-    zip: "37076",
-    driveBadge: "15–20 Min East via Briley Pkwy & I-40",
-    corridors: "Lebanon Pike, Old Hickory Blvd, Andrew Jackson Pkwy, Central Pike, Tulip Grove & Old Hickory (37138)",
-    summary: "From our shop right off Briley Pkwy (TN-155), our mobile locksmith vans have a direct shot across I-40 East into Hermitage and Old Hickory for lost car keys, home rekeys, and commercial door repairs.",
-    bullets: [
-      "Mobile car key cutting, high-security laser cutting & smart fob programming for American, Asian & European vehicles",
-      "New-home lock rekeying after closing, deadbolt upgrades, keypad smart locks & house lockouts",
-      "Retail storefront mortise locks, door closers, exit hardware & commercial rekeys along Lebanon Pike and Old Hickory Blvd"
-    ],
-    serviceLinks: [
-      { label: "Automotive Locksmith", href: "/automotive-locksmith-in-nashville-tn/" },
-      { label: "Residential Locksmith", href: "/residential-locksmith-nashville/" }
-    ],
-    caseStudies: [
-      { label: "Read our Hermitage & Donelson Audi key replacement job →", href: "/blog/audi-key-replacement-near-donelson-hermitage-nashville-airport/" }
-    ]
-  }
-];
+const seoDescription = `Walk-in Nashville locksmith shop at 208 Thompson Ln & local mobile vans serving Metro Nashville, Brentwood, Antioch, Hermitage & Franklin. Call (615) 625-8000.`;
 
 const serviceAreas = [
   {
-    name: "South Nashville & Thompson Ln",
+    id: "south-nashville",
+    name: "South Nashville, Woodbine & Thompson Ln (Shop HQ)",
     county: "davidson",
     zips: "37211, 37210",
-    tag: "Walk-In Shop & HQ",
-    desc: "Our permanent physical storefront is located at 208 Thompson Lane. Stop by for key copies, smart key fob programming, and lock rekeying at our counter without mobile service call fees.",
-    features: ["Walk-In Key Copying", "American, Asian & European Key Fobs", "Ignition & Lock Cylinder Repair"],
-    blogHref: "/blog/commercial-mortise-deadlatch-installation-lock-rekey-nashville-37211/",
-    blogLabel: "Read our South Nashville (37211) lock job →",
+    drive: "0 min — Walk-in counter at 208 Thompson Ln",
+    notes: "Drop off lock cylinders ($20/cyl, $0 service call fee), duplicate keys, or program spare car fobs while you wait. Mobile vans also cover Nolensville Pike & Sidco Dr.",
+    proofHref: "/blog/commercial-mortise-deadlatch-installation-lock-rekey-nashville-37211/",
+    proofLabel: "37211 Adams Rite storefront job →",
     isHQ: true
   },
   {
-    name: "Brentwood",
-    county: "williamson",
-    zips: "37027",
-    tag: "10–15 Min South • Car Keys & Rekeys",
-    desc: "Lost your BMW, Mercedes, Audi, or Range Rover keys in Brentwood? Our mobile locksmith vans cut and program smart fobs right in your driveway and rekey homes and Maryland Farms offices.",
-    features: ["BMW, Mercedes & Audi Smart Keys", "Home Rekey & Keypad Deadbolts", "Maryland Farms Commercial Locks"],
-    blogHref: "/blog/how-we-saved-a-customer-over-600-on-a-bmw-key-replacement-in-brentwood-tn/",
-    blogLabel: "Read our Brentwood BMW key job →"
+    id: "12-south",
+    name: "12 South, Berry Hill, Hillsboro Village & Belmont",
+    county: "davidson",
+    zips: "37204, 37212",
+    drive: "5–10 min via Thompson Ln, 8th Ave S & 12th Ave S",
+    notes: "Closest neighborhoods to our shop — bungalow & new-build house rekeys, keypad deadbolts, studio & retail doors in Berry Hill, and parked-car key replacement.",
+    proofHref: "/nashville-rekey-service/",
+    proofLabel: "House & shop lock rekeying →"
   },
   {
+    id: "green-hills",
+    name: "Green Hills, Oak Hill, Forest Hills & Belle Meade",
+    county: "davidson",
+    zips: "37215, 37220, 37205",
+    drive: "10–12 min via Woodmont Blvd & Harding Pike",
+    notes: "Baldwin & Emtek residential lock rekeying, commercial back-door panic hardware, and driveway smart keys for BMW, Mercedes (2000–2014), Audi, Volvo & Range Rover.",
+    proofHref: "/blog/detex-exit-lock-replacement-green-hills-nashville/",
+    proofLabel: "Green Hills Detex exit lock job →"
+  },
+  {
+    id: "brentwood",
+    name: "Brentwood & Maryland Farms",
+    county: "williamson",
+    zips: "37027",
+    drive: "10–15 min south via I-65 & Franklin Rd",
+    notes: "Full-house move-in rekeys, Maryland Farms office & keypad locks, and on-site European, domestic & Asian smart key fobs along Old Hickory Blvd, Concord Rd & Wilson Pike.",
+    proofHref: "/blog/how-we-saved-a-customer-over-600-on-a-bmw-key-replacement-in-brentwood-tn/",
+    proofLabel: "Brentwood BMW key ($600+ saved) →"
+  },
+  {
+    id: "antioch",
     name: "Antioch & Cane Ridge",
     county: "davidson",
     zips: "37013, 37217",
-    tag: "10–15 Min SE • Car Keys & Lockouts",
-    desc: "On-site replacement car keys and push-to-start fobs for Toyota, Honda, Ford, Chevy, Nissan, Kia, and Hyundai across Bell Rd, Hickory Hollow, Cane Ridge, and Priest Lake, plus fast car and house lockouts.",
-    features: ["Toyota, Honda, Ford & Nissan Fobs", "Fast House & Car Unlocking", "Home & Storefront Rekeying"]
+    drive: "10–15 min southeast via Nolensville Pike & I-24",
+    notes: "All-keys-lost car keys and push-to-start fobs on-site across Bell Rd, Hickory Hollow, Cane Ridge & Priest Lake, plus damage-free car unlocks and townhome rekeys.",
+    proofHref: "/car-key-replacement-nashville/",
+    proofLabel: "Mobile car key replacement →"
   },
   {
-    name: "Hermitage & Old Hickory",
-    county: "davidson",
-    zips: "37076, 37138",
-    tag: "15–20 Min East • Keys & Home Rekey",
-    desc: "Full mobile locksmith service along Lebanon Pike, Andrew Jackson Pkwy, Central Pike, and Old Hickory. We replace lost car fobs on-site, rekey new home purchases, and repair retail storefront locks.",
-    features: ["On-Site Car Key & Fob Programming", "New Home Lock Rekeying", "Retail Storefront Lock Repair"],
-    blogHref: "/blog/audi-key-replacement-near-donelson-hermitage-nashville-airport/",
-    blogLabel: "Read our Hermitage / Donelson Audi key job →"
-  },
-  {
+    id: "donelson",
     name: "Donelson & Nashville Airport (BNA)",
     county: "davidson",
     zips: "37214",
-    tag: "Airport Priority Service",
-    desc: "Landed at BNA and can't find your car keys or locked them in the trunk? Our mobile locksmith vans drive straight to airport parking garages and Donelson neighborhoods to open your locked car and make new keys on the spot.",
-    features: ["BNA Airport Parking Assistance", "Replacement Keys Made on Site", "Damage-Free Car Unlocking"],
-    blogHref: "/blog/audi-key-replacement-near-donelson-hermitage-nashville-airport/",
-    blogLabel: "Read our Donelson / BNA Audi key job →"
+    drive: "10–12 min east via Briley Pkwy (TN-155)",
+    notes: "Direct shot up Briley Pkwy to BNA airport garages, economy lots, hotels, and Lebanon Pike when travellers return to a lost car key or locked trunk.",
+    proofHref: "/blog/audi-key-replacement-near-donelson-hermitage-nashville-airport/",
+    proofLabel: "Donelson / BNA Audi key job →"
   },
   {
-    name: "Green Hills, Oak Hill & Belle Meade",
-    county: "davidson",
-    zips: "37215, 37220, 37205",
-    tag: "Home Hardware & Luxury Car Keys",
-    desc: "10 minutes from our Thompson Ln shop across Oak Hill, Forest Hills, Green Hills, and Belle Meade. We repair and rekey Baldwin and Emtek mortise hardware and program smart keys for European and luxury SUVs.",
-    features: ["Baldwin & Emtek Lock Service", "European & Luxury SUV Smart Keys", "Keypad Deadbolt Installation"],
-    blogHref: "/blog/detex-exit-lock-replacement-green-hills-nashville/",
-    blogLabel: "Read our Green Hills Detex lock job →"
-  },
-  {
-    name: "Downtown & Midtown Nashville",
+    id: "downtown",
+    name: "Downtown, The Gulch & Midtown",
     county: "davidson",
     zips: "37201, 37203, 37219",
-    tag: "Downtown, Gulch & Midtown",
-    desc: "Locked out of your car in a downtown parking garage or need your condo or restaurant locks rekeyed? Fast mobile response across Broadway, Midtown, and the Gulch, plus commercial panic bars and keypads.",
-    features: ["Car & Garage Lockouts", "Condo & Apartment Rekeys", "Storefront Panic Bars & Keypads"]
+    drive: "10–15 min north via I-65 & I-40",
+    notes: "Parking-garage car unlocks & lost fobs, condo & apartment rekeying, and restaurant/retail panic bars, door closers & commercial keypads.",
+    proofHref: "/commercial-locksmith/",
+    proofLabel: "Commercial storefront & panic bars →"
   },
   {
-    name: "Nolensville & Berry Hill",
-    county: "davidson",
-    zips: "37135, 37204",
-    tag: "New Homes & Local Businesses",
-    desc: "Right next door in Berry Hill (37204) and down Nolensville Rd into 37135. We rekey newly purchased homes, install electronic keypad deadbolts, service studio and office doors, and cut spare car keys.",
-    features: ["New Home Lock Rekeying", "Keyless Smart Deadbolts", "Commercial & Studio Door Locks"]
-  },
-  {
-    name: "East Nashville & Inglewood",
-    county: "davidson",
-    zips: "37206, 37216",
-    tag: "Historic & Modern Homes",
-    desc: "East Nashville and Inglewood homes often have older mortise locks alongside modern deadbolts. We repair and rekey residential hardware cleanly without damaging your doors, and handle car keys and lockouts.",
-    features: ["Mortise & Deadbolt Rekeying", "Car Key & Fob Replacement", "Vehicle & House Lockouts"]
-  },
-  {
+    id: "west-nashville",
     name: "West Nashville, Sylvan Park & The Nations",
     county: "davidson",
     zips: "37209",
-    tag: "Car Keys, Fobs & Home Rekeys",
-    desc: "Mobile locksmith service across Charlotte Pike, 51st Ave N, Murphy Rd, Sylvan Park, and The Nations — mobile car key cutting, push-to-start fobs, damage-free car unlocks, residential lock rekeying, and keypad deadbolts.",
-    features: ["Mobile Car Keys & Push-to-Start Fobs", "Residential Rekeying & Keypad Deadbolts", "Damage-Free Car Unlocks"],
-    blogHref: "/blog/residential-front-door-handleset-deadbolt-upgrade-nashville/",
-    blogLabel: "Read our Nashville front door lock upgrade job →"
+    drive: "12–15 min west via I-440 & Charlotte Pike",
+    notes: "Closing-day house & townhome lock rekeys across 51st Ave N, Murphy Rd & Charlotte Pike, keypad deadbolt installs, and on-site car key programming.",
+    proofHref: "/blog/west-nashville-the-nations-37209-house-lock-rekey/",
+    proofLabel: "West Nashville (37209) house rekey →"
   },
   {
-    name: "12 South, Hillsboro Village & Belmont",
+    id: "east-nashville",
+    name: "East Nashville & Inglewood",
     county: "davidson",
-    zips: "37212",
-    tag: "10 Min From Shop • Homes & Cars",
-    desc: "Ten minutes from our 208 Thompson Ln shop covering 12th Ave S, 21st Ave S, Belmont, and Wedgewood — bungalow and modern home rekeying, smart deadbolts, European and domestic car keys, and fast lockouts.",
-    features: ["Bungalow & Modern Home Rekeying", "Smart Keypad Deadbolts", "European & Domestic Car Keys"]
+    zips: "37206, 37216",
+    drive: "12–15 min via Briley Pkwy & Gallatin Pike",
+    notes: "Older residential mortise locks and modern deadbolts rekeyed to one matching key without tearing up historic wood doors, plus mobile car keys & lockouts.",
+    proofHref: "/residential-locksmith-nashville/",
+    proofLabel: "Residential lock service →"
   },
   {
-    name: "Bellevue",
-    county: "davidson",
-    zips: "37221",
-    tag: "Hwy 70 S & Old Hickory Blvd",
-    desc: "Mobile locksmith vans covering One Bellevue Place, Hwy 70 S, Old Hickory Blvd, and Harpeth Valley — on-site car key replacement, push-to-start smart fobs, house lock rekeying, and damage-free lockouts.",
-    features: ["On-Site Car Key & Smart Fobs", "House Lock Rekeying & Deadbolts", "Vehicle & Home Lockouts"]
-  },
-  {
+    id: "germantown",
     name: "Germantown & North Nashville",
     county: "davidson",
     zips: "37208",
-    tag: "Condos, Storefronts & Car Keys",
-    desc: "Fast mobile service along Rosa L Parks Blvd, Monroe St, Germantown, and MetroCenter — townhome and condo rekeys, commercial storefront keypad locks, and on-site mobile car key replacement.",
-    features: ["Townhome & Condo Rekeys", "Commercial Storefront Keypad Locks", "Mobile Car Keys & Smart Fobs"],
-    blogHref: "/blog/commercial-deadbolt-to-schlage-keypad-conversion-nashville/",
-    blogLabel: "Read our Nashville commercial keypad lock job →"
+    drive: "12–15 min via I-65 N & Rosa L Parks Blvd",
+    notes: "Townhome & condo move-in rekeys, commercial keypad levers along Monroe St & MetroCenter, and on-site smart key replacement.",
+    proofHref: "/blog/commercial-deadbolt-to-schlage-keypad-conversion-nashville/",
+    proofLabel: "Commercial Schlage keypad job →"
   },
   {
+    id: "hermitage",
+    name: "Hermitage & Old Hickory",
+    county: "davidson",
+    zips: "37076, 37138",
+    drive: "15–20 min east via Briley Pkwy & I-40 E",
+    notes: "On-site replacement car keys & fobs, new-home lock rekeying, and retail storefront mortise locks along Lebanon Pike, Central Pike & Andrew Jackson Pkwy.",
+    proofHref: "/automotive-locksmith-in-nashville-tn/",
+    proofLabel: "Mobile auto locksmith →"
+  },
+  {
+    id: "nolensville",
+    name: "Nolensville",
+    county: "williamson",
+    zips: "37135",
+    drive: "18–22 min south via Nolensville Rd",
+    notes: "New-construction & closing-day whole-house lock rekeying (with itemized home warranty receipts), smart deadbolts, and spare or lost car keys.",
+    proofHref: "/blog/nashville-new-home-closing-home-warranty-lock-rekey-guide/",
+    proofLabel: "Home warranty rekey guide →"
+  },
+  {
+    id: "bellevue",
+    name: "Bellevue",
+    county: "davidson",
+    zips: "37221",
+    drive: "18–22 min west via I-440 & I-40 W",
+    notes: "Mobile van service across Hwy 70 S, Old Hickory Blvd & One Bellevue Place for lost car keys, push-to-start fobs, house rekeys, and vehicle unlocks.",
+    proofHref: "/emergency-car-lockout/",
+    proofLabel: "Damage-free car unlocks →"
+  },
+  {
+    id: "franklin",
     name: "Franklin & Cool Springs",
     county: "williamson",
     zips: "37064, 37067, 37069",
-    tag: "Scheduled Keys & Commercial Rekeys",
-    desc: "Mobile car key programming, commercial office rekeying, and residential deadbolt service across Cool Springs and Franklin down the I-65 corridor.",
-    features: ["Office & Commercial Rekeying", "Keyless Entry Deadbolts", "Push-to-Start Smart Key Fobs"],
-    blogHref: "/blog/franklin-tn-lock-rekey-keypad-deadbolt-installation/",
-    blogLabel: "Read our Franklin, TN home rekey & keypad job →"
+    drive: "20–25 min south via I-65",
+    notes: "Scheduled residential move-in rekeys, keypad deadbolts, Cool Springs office rekeying, and on-site European & domestic smart key programming.",
+    proofHref: "/blog/franklin-tn-lock-rekey-keypad-deadbolt-installation/",
+    proofLabel: "Franklin rekey & keypad job →"
+  }
+];
+
+const recentFieldJobs = [
+  {
+    area: "West Nashville & The Nations (37209)",
+    title: "Move-In Deadbolt & Entry Knob Rekey",
+    summary: "Rekeyed matte black Callan exterior hardware on-site after closing so previous keys stopped working immediately.",
+    imgJpg: "/images/west-nashville-37209-home-lock-rekey-callan-deadbolt-keys.jpg",
+    imgWebp600: "/images/west-nashville-37209-home-lock-rekey-callan-deadbolt-keys-600.webp",
+    imgWebp900: "/images/west-nashville-37209-home-lock-rekey-callan-deadbolt-keys-900.webp",
+    alt: "Matte black Callan deadbolt and entry knob rekeyed in West Nashville 37209 by Armstrong Locksmith Inc",
+    href: "/blog/west-nashville-the-nations-37209-house-lock-rekey/"
+  },
+  {
+    area: "Brentwood (37027)",
+    title: "Driveway BMW Smart Key ($600+ Saved)",
+    summary: "Cut and programmed a replacement BMW proximity key on-site in Brentwood with zero flatbed towing to the dealer.",
+    imgJpg: "/images/Bmw-key-replacement-in-Brentwood-tn_20250629_163626_0000.jpg",
+    imgWebp600: "/images/Bmw-key-replacement-in-Brentwood-tn_20250629_163626_0000-600.webp",
+    imgWebp900: "/images/Bmw-key-replacement-in-Brentwood-tn_20250629_163626_0000-900.webp",
+    alt: "BMW smart key cut and programmed on-site in Brentwood TN by Armstrong Locksmith Inc",
+    href: "/blog/how-we-saved-a-customer-over-600-on-a-bmw-key-replacement-in-brentwood-tn/"
+  },
+  {
+    area: "Green Hills (37215)",
+    title: "Commercial Detex Alarmed Exit Lock",
+    summary: "Replaced failed back-door panic hardware with a heavy-duty Detex alarmed exit device for a Green Hills store.",
+    imgJpg: "/images/detex-commercial-lock-installation-nashville.jpg",
+    imgWebp600: "/images/detex-commercial-lock-installation-nashville-600.webp",
+    imgWebp900: "/images/detex-commercial-lock-installation-nashville-900.webp",
+    alt: "Detex commercial alarmed exit device installed in Green Hills Nashville by Armstrong Locksmith Inc",
+    href: "/blog/detex-exit-lock-replacement-green-hills-nashville/"
+  },
+  {
+    area: "Franklin (37064)",
+    title: "New-Home Rekey & Keypad Deadbolt",
+    summary: "Rekeyed exterior doors to one fresh key and installed a matte black Defiant electronic keypad deadbolt.",
+    imgJpg: "/images/defiant-keypad-deadbolt-lock-rekey-franklin-tn.jpg",
+    imgWebp600: "/images/defiant-keypad-deadbolt-lock-rekey-franklin-tn-600.webp",
+    imgWebp900: "/images/defiant-keypad-deadbolt-lock-rekey-franklin-tn-900.webp",
+    alt: "Residential lock rekey and matte black Defiant keypad deadbolt installed in Franklin TN",
+    href: "/blog/franklin-tn-lock-rekey-keypad-deadbolt-installation/"
   }
 ];
 
 const areaFaqs = [
   {
-    q: "How fast can your mobile locksmith van reach Brentwood, Antioch, or Hermitage?",
-    a: "Because our shop sits centrally at 208 Thompson Ln (right off Briley Pkwy, I-65, I-24, and Nolensville Pike), Brentwood (37027) and Antioch (37013) are normally a 10 to 15 minute drive, and Hermitage (37076) is about 15 to 20 minutes via Briley Pkwy and I-40 East. When you call (615) 625-8000, we give you a straight arrival window based on live traffic and where our closest mobile locksmith van is finishing up."
+    q: "How far from 208 Thompson Ln do your mobile locksmith vans travel?",
+    a: "Our vans run daily across all of Davidson County and northern Williamson County — including South Nashville (37211), 12 South (37212), Green Hills & Belle Meade (37215/37205), West Nashville & The Nations (37209), East Nashville (37206), Downtown (37201/37203), Donelson/BNA (37214), Hermitage (37076), Antioch (37013), Bellevue (37221), Brentwood (37027), Nolensville (37135), and Franklin (37064–37069). Because our shop sits right off Briley Pkwy, I-65, I-24, and Nolensville Pike, most Nashville, Brentwood, and Antioch calls are a 10 to 15 minute drive."
   },
   {
-    q: "Can you replace lost car keys and program smart fobs on-site in Brentwood, Antioch, and Hermitage?",
-    a: "Yes. Our mobile locksmith vans carry high-security laser cutting machines and factory-grade immobilizer programmers to cut and program replacement car keys and push-to-start smart fobs right in your driveway, apartment complex, or workplace across Brentwood, Antioch, Hermitage, and Nashville — with zero towing to the dealership."
+    q: "Who shows up when I book mobile service — do you use subcontractors?",
+    a: "Never. Every job is handled by our own in-house Nashville locksmiths — Rahim (owner, with over 20 years of hands-on locksmith experience), Kawa, or Sako — driving our stocked vans directly out of 208 Thompson Ln. We never sell or route calls through an out-of-state call center."
   },
   {
-    q: "Is it cheaper to drive from Brentwood, Antioch, or Hermitage to your 208 Thompson Ln shop?",
-    a: "Yes. If you still have a working car key and want a spare smart fob programmed, or if you can unbolt a lock cylinder and bring it to our counter at 208 Thompson Ln, you skip the mobile service call fee and get lower walk-in shop pricing while you wait."
+    q: "When does it save money to come to your 208 Thompson Ln walk-in shop?",
+    a: "Whenever your car still drives or you can unscrew a door lock cylinder in two minutes. Our walk-in counter has a $0 service call fee — lock cylinders rekey for $20 each while you wait, and spare transponder keys or push-to-start fobs cost less in-shop than rolling a mobile van."
   },
   {
-    q: "What are your walk-in shop and mobile locksmith hours?",
-    a: `Our walk-in locksmith shop at 208 Thompson Ln is open Monday–Friday ${storeWeekdays} and Saturday ${storeSaturday}. Our mobile locksmith vans serve Nashville, Brentwood, Antioch, and Hermitage Monday–Friday ${mobileWeekdays} and Saturday ${mobileSaturday} (closed Sunday).`
+    q: "What are your walk-in shop and mobile van hours?",
+    a: `Our walk-in shop at 208 Thompson Ln is open Monday–Friday ${storeWeekdays} and Saturday ${storeSaturday}. Our mobile locksmith vans run Monday–Friday ${mobileWeekdays} and Saturday ${mobileSaturday}, and we are closed Sunday.`
   }
 ];
 
@@ -228,13 +218,13 @@ const serviceAreasSchema = [
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": "https://armstronglocksmithinc.com/service-areas/#service",
-    "name": "Mobile & Walk-In Locksmith Serving Brentwood, Antioch, Hermitage & Nashville TN",
+    "name": "Walk-In & Mobile Locksmith Serving Nashville, Brentwood, Antioch, Hermitage & Franklin TN",
     "provider": { "@id": "https://armstronglocksmithinc.com/#locksmith" },
     "areaServed": [
+      { "@type": "City", "name": "Nashville", "postalCode": "37211" },
       { "@type": "City", "name": "Brentwood", "postalCode": "37027" },
       { "@type": "Place", "name": "Antioch, Nashville, TN", "postalCode": "37013" },
       { "@type": "Place", "name": "Hermitage, Nashville, TN", "postalCode": "37076" },
-      { "@type": "City", "name": "Nashville", "postalCode": "37211" },
       { "@type": "Place", "name": "West Nashville, Nashville, TN", "postalCode": "37209" },
       { "@type": "Place", "name": "Sylvan Park, Nashville, TN", "postalCode": "37209" },
       { "@type": "Place", "name": "The Nations, Nashville, TN", "postalCode": "37209" },
@@ -255,7 +245,7 @@ const serviceAreasSchema = [
       { "@type": "City", "name": "Nolensville", "postalCode": "37135" },
       { "@type": "City", "name": "Franklin", "postalCode": "37064" }
     ],
-    "description": "Walk-in locksmith shop at 208 Thompson Ln and mobile locksmith vans providing car key replacement, smart fob programming, residential rekeying, commercial storefront locks, and lockout service across Brentwood (37027), Antioch (37013), Hermitage (37076), and Metro Nashville."
+    "description": "Walk-in locksmith shop at 208 Thompson Ln ($0 walk-in service call fee) and local in-house mobile vans serving Metro Nashville, Brentwood, Antioch, Hermitage, Nolensville, and Franklin TN."
   },
   {
     "@context": "https://schema.org",
@@ -273,368 +263,253 @@ const serviceAreasSchema = [
 ---
 
 <Layout title={seoTitle} description={seoDescription} canonical="/service-areas/" schema={serviceAreasSchema} image="/images/armstrong-locksmith-nashville-shop-4x3.jpg">
-  
-  <!-- ==================== CLEAN HERO HEADER ==================== -->
-  <header class="relative bg-showroom text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-amber-500 overflow-hidden">
-    <div class="max-w-5xl mx-auto text-center relative z-10 flex flex-col items-center">
-      
-      <!-- Eyebrow Tag -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-amber-300 mb-4">
-        <span>208 THOMPSON LN SHOP &bull; MOBILE VANS &bull; DAVIDSON &amp; WILLIAMSON</span>
+
+  <!-- ==================== HERO: REAL SHOP ANCHOR ==================== -->
+  <header class="relative bg-showroom text-white pt-10 pb-14 sm:py-16 px-4 sm:px-6 lg:px-8 border-b-4 border-amber-500 overflow-hidden">
+    <div class="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-amber-300 mb-3.5">
+        <span>208 THOMPSON LN SHOP &bull; IN-HOUSE MOBILE VANS &bull; NO CALL CENTERS</span>
       </div>
 
-      <!-- Main Headline -->
-      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black font-heading font-black uppercase text-white tracking-tight leading-tight max-w-4xl">
-        Nashville, Brentwood, Antioch &amp; Hermitage <br />
+      <h1 class="text-3xl sm:text-5xl font-black font-heading uppercase text-white tracking-tight leading-tight">
+        Nashville &amp; Middle Tennessee <br />
         <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500">Locksmith Service Areas</span>
       </h1>
 
-      <!-- Grounded Subtext -->
-      <p class="text-slate-200 text-sm sm:text-base lg:text-lg max-w-2xl mt-4 leading-relaxed font-normal">
-        Our walk-in locksmith shop at <strong>208 Thompson Ln</strong> sits 10 to 20 minutes from <strong>Brentwood</strong>, <strong>Antioch</strong>, and <strong>Hermitage</strong>. Stop by our counter to save on mobile fees, or call for fast on-site van service at your home, car, or business.
+      <p class="text-slate-200 text-sm sm:text-base lg:text-lg max-w-2xl mt-3.5 leading-relaxed">
+        Every mobile job starts from our brick-and-mortar shop at <strong>208 Thompson Ln</strong> — handled by our own Nashville technicians (<strong>Rahim, Kawa, and Sako</strong>), never an out-of-state dispatch broker. Stop by our counter for a <strong>$0 service call fee</strong>, or have our van come out across Davidson and Williamson County.
       </p>
 
-      <!-- Primary Action Buttons -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-6 w-full max-w-md">
-        <a 
-          href="tel:6156258000" 
-          class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gold-metallic shadow-sharp-gold hover-lift-gold text-slate-950 font-black text-base uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-xl transition active:scale-95 border-b-2 border-amber-600"
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-5 w-full max-w-md">
+        <a
+          href="tel:6156258000"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gold-metallic shadow-sharp-gold hover-lift-gold text-slate-950 font-black text-base uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-xl transition active:scale-95 border-b-2 border-amber-600"
         >
           <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.2-.2 1 .4 2.1.6 3.2.6.7 0 1.2.5 1.2 1.2V20c0 .7-.5 1.2-1.2 1.2C10.9 21.2 2.8 13.1 2.8 3.2 2.8 2.5 3.3 2 4 2h3.2c.7 0 1.2.5 1.2 1.2 0 1.1.2 2.2.6 3.2.1.4 0 .9-.2 1.2L6.6 10.8Z"/></svg>
           <span>Call (615) 625-8000</span>
         </a>
 
-        <a href="/book-online/" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-base uppercase tracking-wider flex items-center justify-center gap-2 border border-white/25 shadow-lg transition active:scale-95">
+        <a href="/book-online/" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-base uppercase tracking-wider flex items-center justify-center gap-2 border border-white/25 shadow-lg transition active:scale-95">
           <span>Book Online &rarr;</span>
         </a>
       </div>
 
-      <!-- Quick Jump Links for Priority Close-In Towns -->
-      <nav aria-label="Priority service towns" class="flex flex-wrap items-center justify-center gap-2 pt-5">
-        <a href="#brentwood" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-amber-400 hover:text-slate-950 text-xs font-bold text-amber-200 border border-white/15 transition">
-          Brentwood (37027) &darr;
-        </a>
-        <a href="#antioch" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-amber-400 hover:text-slate-950 text-xs font-bold text-amber-200 border border-white/15 transition">
-          Antioch (37013) &darr;
-        </a>
-        <a href="#hermitage" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-amber-400 hover:text-slate-950 text-xs font-bold text-amber-200 border border-white/15 transition">
-          Hermitage (37076) &darr;
-        </a>
-        <a href="#coverage-grid" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-slate-200 border border-white/15 transition">
-          All 14 Areas &darr;
-        </a>
-      </nav>
-
-      <!-- Clean Credibility Row -->
-      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-5 mt-4 border-t border-white/10 text-xs sm:text-sm text-slate-300">
-        <div class="flex items-center gap-1.5">
-          <span class="text-amber-400 font-bold">★★★★★</span>
-          <span><strong class="text-white">4.9/5</strong> (<span class="arm-review-count">{reviewCount}+</span> Reviews)</span>
-        </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-4 mt-4 border-t border-white/10 text-xs sm:text-sm text-slate-300">
+        <span><span class="text-amber-400 font-bold">★</span> <strong class="text-white">4.9/5</strong> (<span class="arm-review-count">{reviewCount}+</span> Reviews)</span>
+        <span class="text-slate-500">&bull;</span>
+        <span><strong class="text-white">20+ Yrs</strong> Experience</span>
         <span class="hidden sm:inline text-slate-500">&bull;</span>
-        <div class="flex items-center gap-1.5">
-          <span><strong class="text-white">Certified &amp; Insured</strong></span>
-        </div>
-        <span class="hidden sm:inline text-slate-500">&bull;</span>
-        <div class="flex items-center gap-1.5">
-          <span><strong class="text-white">Shop:</strong> 208 Thompson Ln</span>
-        </div>
+        <span><strong class="text-white">$0 Walk-In Fee</strong> &bull; 208 Thompson Ln</span>
       </div>
-
     </div>
   </header>
 
-  <!-- ==================== PRIORITY CLOSE-IN TOWNS: BRENTWOOD, ANTIOCH & HERMITAGE ==================== -->
-  <section class="py-12 sm:py-16 bg-slate-50 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-700 block mb-1">10–20 Minutes From Our 208 Thompson Ln Counter</span>
-        <h2 class="text-2xl sm:text-4xl font-black text-[#0f274a] font-heading uppercase tracking-tight">
-          Fast Mobile Locksmith Service in Brentwood, Antioch &amp; Hermitage
-        </h2>
-        <p class="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
-          Because our shop sits right off Briley Pkwy, I-65, I-24, and Nolensville Pike, these three neighboring communities are our closest daily mobile routes outside South Nashville.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {priorityTowns.map((town) => (
-          <article id={town.id} class="scroll-mt-24 bg-white rounded-2xl p-6 sm:p-7 border-2 border-slate-200 hover:border-amber-400 shadow-sm flex flex-col justify-between transition">
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200">
-                  {town.driveBadge}
-                </span>
-                <span class="text-[11px] font-mono font-bold text-slate-500">
-                  ZIP {town.zip}
-                </span>
-              </div>
-
-              <h3 class="text-xl font-black text-[#0f274a] font-heading uppercase mb-1.5">
-                Locksmith in {town.city}
-              </h3>
-
-              <p class="text-[11px] text-slate-500 font-semibold mb-3">
-                Routes &amp; Areas: <span class="text-slate-700 font-normal">{town.corridors}</span>
-              </p>
-
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                {town.summary}
-              </p>
-
-              <ul class="space-y-2 mb-5">
-                {town.bullets.map((b) => (
-                  <li class="flex items-start gap-2 text-xs text-slate-700 leading-snug">
-                    <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div class="pt-4 border-t border-slate-100 space-y-3">
-              <div class="flex flex-wrap gap-1.5">
-                {town.serviceLinks.map((lnk) => (
-                  <a href={lnk.href} class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#0f274a] hover:text-white text-[#0f274a] transition">
-                    {lnk.label} &rarr;
-                  </a>
-                ))}
-              </div>
-              {town.caseStudies.map((cs) => (
-                <a href={cs.href} class="block text-xs font-bold text-amber-700 hover:text-amber-600 underline leading-snug">
-                  {cs.label}
-                </a>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== TWO WAYS WE SERVE YOU (CLEAN DUAL CARDS) ==================== -->
+  <!-- ==================== CENTRAL SHOP + WALK-IN VS MOBILE ==================== -->
   <section class="py-12 sm:py-16 bg-white px-4 sm:px-6 lg:px-8 border-b border-slate-200">
-    <div class="max-w-5xl mx-auto">
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-        
-        <!-- Card 1: Walk-In Storefront -->
-        <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-amber-400 transition">
-          <div>
-            <div class="flex items-center gap-2 mb-3">
-              <span class="w-8 h-8 rounded-lg bg-gold-metallic text-slate-950 flex items-center justify-center font-black text-xs">01</span>
-              <h2 class="text-xl font-bold text-[#0f274a] font-heading font-black uppercase">Walk-In Storefront</h2>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-              Bring your car, key fobs, or door locks directly to our Nashville locksmith shop. Save on mobile service call fees with counter service while you wait.
-            </p>
-            <ul class="space-y-2 text-xs text-slate-700 font-medium mb-6">
-              <li class="flex items-center gap-2">
-                <span class="text-emerald-600 font-bold">✓</span>
-                <span><strong>Address:</strong> 208 Thompson Ln, Nashville, TN 37211</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-emerald-600 font-bold">✓</span>
-                <span><strong>Store Hours:</strong> Mon–Fri {storeWeekdays} &bull; Sat {storeSaturday}</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-emerald-600 font-bold">✓</span>
-                <span>Full stock of American, Asian &amp; European smart key fobs</span>
-              </li>
-            </ul>
-          </div>
-          <a 
-            href="https://maps.google.com/?cid=10860533355523991515" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider text-center transition"
-          >
-            Get Directions to Shop &rarr;
-          </a>
-        </div>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-        <!-- Card 2: Mobile Vans -->
-        <div class="card-clean shadow-sharp hover-lift reveal-up rounded-3xl p-6 sm:p-8 flex flex-col justify-between border-2 border-amber-400/40 bg-white relative">
-          <div>
-            <div class="flex items-center gap-2 mb-2">
-              <span class="w-8 h-8 rounded-lg bg-[#0f274a] text-amber-400 flex items-center justify-center font-black text-xs">02</span>
-              <h2 class="text-xl font-bold text-[#0f274a] font-heading font-black uppercase">Mobile Key &amp; Lock Vans</h2>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-              Stranded on the roadside, at work, or at home? Our mobile locksmith vans bring high-security laser key cutters, OEM programming computers, and lock hardware straight to you.
-            </p>
-            <ul class="space-y-2 text-xs text-slate-700 font-medium mb-6">
-              <li class="flex items-center gap-2">
-                <span class="text-emerald-600 font-bold">✓</span>
-                <span><strong>Mobile Hours:</strong> {mobileHoursLine}</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-emerald-600 font-bold">✓</span>
-                <span><strong>Coverage:</strong> Davidson &amp; Williamson Counties</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-emerald-600 font-bold">✓</span>
-                <span>Keys cut &amp; programmed in your driveway with zero towing</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-emerald-600 font-bold">✓</span>
-                <span>Damage-free vehicle and residential lockouts</span>
-              </li>
-            </ul>
-          </div>
-          <a 
-            href="tel:6156258000" 
-            class="py-2.5 px-4 rounded-xl bg-gold-metallic hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider text-center transition"
-          >
-            Call for Mobile Service &rarr;
-          </a>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== INTERACTIVE SERVICE AREA DIRECTORY ==================== -->
-  <section class="py-14 sm:py-20 bg-slate-50 px-4 sm:px-6 lg:px-8 border-b border-slate-200" id="coverage-grid">
-    <div class="max-w-6xl mx-auto">
-      
-      <!-- Section Title & Filter Tabs -->
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <h2 class="text-2xl sm:text-4xl font-black text-[#0f274a] font-heading font-black uppercase tracking-tight">
-          All Metro Nashville &amp; Williamson Areas
-        </h2>
-        <p class="text-slate-600 text-xs sm:text-sm mt-2">
-          Select a county below to filter neighborhoods and ZIP codes we serve:
-        </p>
-
-        <!-- Filter Tabs -->
-        <div class="flex flex-wrap items-center justify-center gap-2 mt-6" id="area-filter-buttons">
-          <button 
-            type="button" 
-            data-filter="all" 
-            class="filter-btn active px-4 py-2 rounded-full text-xs font-bold transition border"
-          >
-            All Areas (14)
-          </button>
-          <button 
-            type="button" 
-            data-filter="davidson" 
-            class="filter-btn px-4 py-2 rounded-full text-xs font-bold transition border"
-          >
-            Davidson County
-          </button>
-          <button 
-            type="button" 
-            data-filter="williamson" 
-            class="filter-btn px-4 py-2 rounded-full text-xs font-bold transition border"
-          >
-            Williamson County
-          </button>
-        </div>
-      </div>
-
-      <!-- Clean Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="areas-container">
-        {serviceAreas.map((area) => (
-          <div 
-            class="area-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 hover:shadow-md transition-all flex flex-col justify-between"
-            data-county={area.county}
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                  {area.tag}
-                </span>
-                {area.isHQ && (
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold-metallic text-slate-950">
-                    ★ Shop HQ
-                  </span>
-                )}
-              </div>
-
-              <h3 class="text-lg font-bold text-[#0f274a] font-heading font-black uppercase mb-1.5">{area.name}</h3>
-              
-              <p class="text-xs text-slate-600 leading-relaxed mb-4">
-                {area.desc}
-              </p>
-
-              <div class="space-y-1.5 mb-4">
-                {area.features.map((feat) => (
-                  <div class="flex items-center gap-2 text-xs text-slate-700 font-medium">
-                    <span class="text-emerald-600 font-bold text-[11px]">✓</span>
-                    <span>{feat}</span>
-                  </div>
-                ))}
-              </div>
-              {area.blogHref && (
-                <a href={area.blogHref} class="inline-block text-xs font-bold text-amber-700 hover:text-amber-600 underline mb-3">
-                  {area.blogLabel}
-                </a>
-              )}
-            </div>
-
-            <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span class="text-[11px] text-slate-500 font-mono">ZIP: <strong class="text-slate-700 font-semibold">{area.zips}</strong></span>
-              <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
-                <span>Active Coverage</span>
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <!-- Quick-Reference Middle TN Coverage & ZIP Code Table -->
-      <div class="mt-10 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden text-left">
-        <div class="p-5 border-b border-slate-200 bg-slate-50/70">
-          <h3 class="text-base sm:text-lg font-black text-[#0f274a] font-heading uppercase">
-            Middle Tennessee Service Areas &amp; ZIP Codes at a Glance
-          </h3>
-          <p class="text-xs text-slate-600 mt-0.5">
-            All mobile vans operate directly out of our storefront at <strong>208 Thompson Ln, Nashville, TN 37211</strong>.
+      <div class="lg:col-span-6 space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 block mb-1">Central South Nashville Base</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#0f274a] font-heading uppercase">
+            Come to Our Counter or Have Our Van Come to You
+          </h2>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mt-2">
+            Sitting right off Briley Pkwy, I-65, I-24, and Nolensville Pike puts our shop 10 to 20 minutes from almost every neighborhood in Metro Nashville, Brentwood, Antioch, and Hermitage.
           </p>
         </div>
+
+        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h3 class="text-base font-black text-[#0f274a] font-heading uppercase">1. Walk-In Shop — 208 Thompson Ln</h3>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">$0 Service Call Fee</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-2.5">
+            Best when you have a working car key and want a spare fob programmed, need house or storefront cylinders rekeyed ($20/cylinder while you wait), or want metal keys copied. Free parking right out front.
+          </p>
+          <p class="text-xs text-slate-700 font-semibold">
+            Shop Hours: Mon–Fri {storeWeekdays} &bull; Sat {storeSaturday} &bull; Closed Sun
+          </p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-5 border border-amber-300">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h3 class="text-base font-black text-[#0f274a] font-heading uppercase">2. Mobile Locksmith Vans</h3>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200">Zero Dealership Towing</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-2.5">
+            Best when all car keys are lost, you are locked out, or you want every door on your house or commercial storefront rekeyed on-site. Our vans carry laser key cutters, OEM diagnostic programmers, and brass pin kits.
+          </p>
+          <p class="text-xs text-slate-700 font-semibold">
+            Mobile Hours: {mobileHoursLine}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a
+            href="https://g.page/r/CQS5BtikwbmqEBM"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-xl bg-[#0f274a] hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition"
+          >
+            Google Maps Directions &rarr;
+          </a>
+          <a
+            href="/locksmith-pricing-nashville/"
+            class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs uppercase tracking-wider border border-slate-300 transition"
+          >
+            See Upfront Pricing &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 flex flex-col gap-4">
+        <div class="rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-900">
+          <picture>
+            <source type="image/webp" srcset="/shop-600.webp 600w, /shop-1200.webp 1200w" sizes="(max-width: 640px) 100vw, 540px" />
+            <img src="/images/armstrong-locksmith-nashville-shop-4x3.jpg" alt="Armstrong Locksmith Inc storefront at 208 Thompson Ln, Nashville TN 37211" class="w-full h-48 object-cover" width="600" height="450" loading="eager" />
+          </picture>
+          <div class="p-3 bg-[#0f274a] text-slate-200 text-xs flex flex-wrap items-center justify-between gap-2">
+            <span>208 Thompson Ln, Nashville, TN 37211</span>
+            <span class="text-amber-400 font-bold">Free Lot Parking &bull; Walk-Ins Welcome</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden shadow-md border border-slate-200 h-56 sm:h-64">
+          <iframe
+            title="Armstrong Locksmith Storefront Location Map"
+            src="https://maps.google.com/maps?q=Armstrong+Locksmith+Inc,+208+Thompson+Ln,+Nashville,+TN+37211&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="w-full h-full"
+          ></iframe>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SINGLE CLEAN DRIVE-TIME & NEIGHBORHOOD TABLE ==================== -->
+  <section class="py-12 sm:py-16 bg-slate-50 px-4 sm:px-6 lg:px-8 border-b border-slate-200" id="coverage-grid">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 block mb-1">Real Drive Times From 208 Thompson Ln</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#0f274a] font-heading uppercase">
+            Neighborhoods, Towns &amp; ZIP Codes We Serve
+          </h2>
+          <p class="text-slate-600 text-xs sm:text-sm mt-1">
+            Don't see your exact street listed? Call <a href="tel:6156258000" class="font-bold text-[#0f274a] underline">(615) 625-8000</a> — if you're in Davidson or northern Williamson County, we cover you.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" id="area-filter-buttons">
+          <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-full text-xs font-bold transition border">
+            All Areas ({serviceAreas.length})
+          </button>
+          <button type="button" data-filter="davidson" class="filter-btn px-3.5 py-2 rounded-full text-xs font-bold transition border">
+            Davidson County ({serviceAreas.filter((a) => a.county === 'davidson').length})
+          </button>
+          <button type="button" data-filter="williamson" class="filter-btn px-3.5 py-2 rounded-full text-xs font-bold transition border">
+            Williamson County ({serviceAreas.filter((a) => a.county === 'williamson').length})
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="bg-[#0f274a] text-white">
-                <th class="py-2.5 px-4 font-bold uppercase tracking-wider text-[11px]">Area / City</th>
-                <th class="py-2.5 px-4 font-bold uppercase tracking-wider text-[11px]">ZIP Codes</th>
-                <th class="py-2.5 px-4 font-bold uppercase tracking-wider text-[11px]">County</th>
-                <th class="py-2.5 px-4 font-bold uppercase tracking-wider text-[11px]">Key Services</th>
+                <th class="py-3 px-4 font-bold uppercase tracking-wider text-[11px]">Neighborhood / Town</th>
+                <th class="py-3 px-4 font-bold uppercase tracking-wider text-[11px]">ZIPs</th>
+                <th class="py-3 px-4 font-bold uppercase tracking-wider text-[11px]">Typical Drive From Shop</th>
+                <th class="py-3 px-4 font-bold uppercase tracking-wider text-[11px]">Common Work &amp; Local Proof</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tbody class="divide-y divide-slate-200 text-slate-700" id="areas-table-body">
               {serviceAreas.map((area, idx) => (
-                <tr class={idx % 2 === 1 ? "bg-slate-50/40 hover:bg-slate-50" : "hover:bg-slate-50"}>
-                  <td class="py-2.5 px-4 font-bold text-[#0f274a]">{area.name}</td>
-                  <td class="py-2.5 px-4 font-mono text-xs">{area.zips}</td>
-                  <td class="py-2.5 px-4 capitalize">{area.county} County</td>
-                  <td class="py-2.5 px-4">{area.features.join(' · ')}</td>
+                <tr
+                  id={area.id}
+                  data-county={area.county}
+                  class={area.isHQ ? "area-row bg-amber-50/50" : (idx % 2 === 1 ? "area-row bg-slate-50/40 hover:bg-slate-50" : "area-row hover:bg-slate-50")}
+                >
+                  <td class="py-3.5 px-4 font-bold text-[#0f274a] align-top min-w-[190px]">
+                    {area.name}
+                  </td>
+                  <td class="py-3.5 px-4 font-mono text-xs text-slate-600 align-top whitespace-nowrap">
+                    {area.zips}
+                  </td>
+                  <td class="py-3.5 px-4 text-slate-700 font-medium align-top min-w-[180px]">
+                    {area.drive}
+                  </td>
+                  <td class="py-3.5 px-4 text-slate-600 leading-relaxed align-top min-w-[260px]">
+                    <span>{area.notes}</span>
+                    {area.proofHref && (
+                      <a href={area.proofHref} class="block mt-1 font-bold text-amber-800 hover:text-amber-600 underline text-xs">
+                        {area.proofLabel}
+                      </a>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       </div>
-
     </div>
   </section>
 
-  <!-- ==================== LOCAL SERVICE AREA FAQS ==================== -->
+  <!-- ==================== REAL JOBS COMPLETED AROUND TOWN (PHOTO PROOF) ==================== -->
   <section class="py-12 sm:py-16 bg-white px-4 sm:px-6 lg:px-8 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-700 block mb-1">Actual Field Photos — Not Stock Images</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#0f274a] font-heading uppercase">
+          Recent Jobs Across Nashville, Brentwood &amp; Franklin
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {recentFieldJobs.map((job) => (
+          <a href={job.href} class="group rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 hover:border-amber-400 shadow-sm transition flex flex-col justify-between">
+            <div>
+              <picture>
+                <source type="image/webp" srcset={`${job.imgWebp600} 600w, ${job.imgWebp900} 900w`} sizes="(max-width: 640px) 100vw, 280px" />
+                <img src={job.imgJpg} alt={job.alt} class="w-full h-44 object-cover" width="600" height="450" loading="lazy" />
+              </picture>
+              <div class="p-4">
+                <span class="text-[11px] font-bold text-amber-800 block mb-1">{job.area}</span>
+                <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-1.5 group-hover:text-amber-700 transition">{job.title}</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">{job.summary}</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 text-xs font-bold text-[#0f274a] group-hover:text-amber-700">
+              See job photos &rarr;
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STRAIGHT-TALK FAQS ==================== -->
+  <section class="py-12 sm:py-16 bg-slate-50 px-4 sm:px-6 lg:px-8">
     <div class="max-w-4xl mx-auto">
       <div class="text-center mb-8">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-700 block mb-1">Local Mobile &amp; Walk-In Questions</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-700 block mb-1">Straight Answers</span>
         <h2 class="text-2xl sm:text-3xl font-black text-[#0f274a] font-heading uppercase">
-          Brentwood, Antioch &amp; Hermitage Locksmith FAQs
+          Service Area &amp; Mobile Van FAQs
         </h2>
       </div>
 
       <div class="space-y-4">
         {areaFaqs.map((faq) => (
-          <details class="group bg-slate-50 rounded-2xl border border-slate-200 p-5 open:bg-white open:border-amber-400 transition">
+          <details class="group bg-white rounded-2xl border border-slate-200 p-5 open:border-amber-400 transition">
             <summary class="font-bold text-sm sm:text-base text-[#0f274a] cursor-pointer list-none flex items-center justify-between gap-4">
               <span>{faq.q}</span>
               <span class="text-amber-600 font-black text-lg group-open:rotate-45 transition-transform">+</span>
@@ -645,94 +520,6 @@ const serviceAreasSchema = [
           </details>
         ))}
       </div>
-    </div>
-  </section>
-
-  <!-- ==================== LOCATION & GOOGLE MAP ==================== -->
-  <section class="py-12 sm:py-16 bg-white px-4 sm:px-6 lg:px-8">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      
-      <div class="lg:col-span-6 text-left">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 block mb-1">Central Storefront</span>
-        <h2 class="text-2xl sm:text-3xl font-black font-heading font-black uppercase text-[#0f274a] mb-3">
-          Visit Us on Thompson Lane
-        </h2>
-
-        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-5">
-          Convenient central location with dedicated parking — 10 to 20 minutes from Brentwood, Antioch, and Hermitage. Drop in during posted hours or call our shop for on-site mobile service.
-        </p>
-
-        <div class="space-y-2.5 text-xs text-slate-700 mb-6">
-          <div class="flex items-center gap-2.5">
-            <span><strong>Address:</strong> 208 Thompson Ln, Nashville, TN 37211</span>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <span><strong>Phone:</strong> <a href="tel:6156258000" class="text-[#0f274a] font-bold hover:text-amber-600">(615) 625-8000</a></span>
-          </div>
-          <div class="flex items-start gap-2.5">
-            <div>
-              <div><strong>Storefront:</strong> Mon–Fri {storeWeekdays} &bull; Sat {storeSaturday}</div>
-              <div class="text-emerald-700 font-semibold"><strong>Mobile Service:</strong> {mobileHoursLine}</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Google Verified Review Trust Pill -->
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800 mb-4">
-          <svg class="w-4 h-4 text-[#4285F4]" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
-            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
-          </svg>
-          <span>4.9 ★★★★★ (<span class="arm-review-count">{reviewCount}+</span> Google Reviews)</span>
-        </div>
-
-        <div class="flex flex-wrap gap-3">
-          <a 
-            href="tel:6156258000" 
-            class="px-5 py-2.5 rounded-xl bg-gold-metallic shadow-sharp-gold hover-lift-gold text-slate-950 font-bold text-xs uppercase tracking-wider shadow transition"
-          >
-            Call (615) 625-8000
-          </a>
-          <a 
-            href="https://g.page/r/CQS5BtikwbmqEBM" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs uppercase tracking-wider border border-slate-300 transition"
-          >
-            Directions &rarr;
-          </a>
-        </div>
-      </div>
-
-      <!-- Storefront Photo + Google Map -->
-      <div class="lg:col-span-6 flex flex-col gap-4">
-        <div class="rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-900">
-          <picture>
-            <source type="image/webp" srcset="/shop-600.webp 600w, /shop-1200.webp 1200w" sizes="(max-width: 640px) 100vw, 500px" />
-            <img src="/images/armstrong-locksmith-nashville-shop-4x3.jpg" alt="Armstrong Locksmith Inc central Nashville storefront at 208 Thompson Ln serving Brentwood, Antioch and Hermitage" class="w-full h-44 object-cover" width="600" height="450" loading="lazy" />
-          </picture>
-          <div class="p-3 bg-[#0f274a] text-slate-200 text-[11px] flex items-center justify-between">
-            <span>208 Thompson Ln, Nashville, TN 37211</span>
-            <span class="text-amber-400 font-bold">$0 Walk-In Service Call Fee</span>
-          </div>
-        </div>
-        <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200 h-60 sm:h-64">
-          <iframe 
-            title="Armstrong Locksmith Storefront Location Map"
-            src="https://maps.google.com/maps?q=Armstrong+Locksmith+Inc,+208+Thompson+Ln,+Nashville,+TN+37211&t=&z=14&ie=UTF8&iwloc=&output=embed" 
-            width="100%" 
-            height="100%" 
-            style="border:0;" 
-            allowfullscreen="" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade"
-            class="w-full h-full"
-          ></iframe>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -754,31 +541,28 @@ const serviceAreasSchema = [
     }
   </style>
 
-  <!-- Client-Side Filter Script -->
   <script is:inline>
     function setupAreaFilters() {
       const container = document.getElementById('area-filter-buttons');
       if (!container) return;
 
       const buttons = container.querySelectorAll('.filter-btn');
-      const cards = document.querySelectorAll('.area-card');
+      const rows = document.querySelectorAll('.area-row');
 
       buttons.forEach(btn => {
         btn.onclick = function(e) {
           e.preventDefault();
           const filter = this.getAttribute('data-filter');
 
-          // Update active button state
           buttons.forEach(b => b.classList.remove('active'));
           this.classList.add('active');
 
-          // Filter cards
-          cards.forEach(card => {
-            const county = card.getAttribute('data-county');
+          rows.forEach(row => {
+            const county = row.getAttribute('data-county');
             if (filter === 'all' || county === filter) {
-              card.style.display = 'flex';
+              row.style.display = '';
             } else {
-              card.style.display = 'none';
+              row.style.display = 'none';
             }
           });
         };

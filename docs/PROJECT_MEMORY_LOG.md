@@ -118,6 +118,13 @@
 
 ## 4. Chronological Log of Major Website, SEO & Directory Work Completed
 
+### 2026-12-07 (Early AM) — Humanized `/service-areas/` & Removed Triple Card+Table Repetition (`fix/humanize-service-areas`)
+- **Rebuilt [`src/pages/service-areas.astro`](../src/pages/service-areas.astro)** (`796 → 416` lines):
+  - Eliminated triple city/card repetition (`3` top town cards + `14` cookie-cutter `Active Coverage` cards + duplicate `14`-row table) and the `7x` `"Brentwood, Antioch & Hermitage"` repetition.
+  - Moved the real `208 Thompson Ln` storefront photo, live Google Map, `$0` walk-in counter vs. mobile vans, and fixed Google Maps link (`https://g.page/r/CQS5BtikwbmqEBM`) right below the hero.
+  - Consolidated coverage into **one** clean, filterable 14-area Drive-Time & Neighborhood Table (`All Areas (14)` / `Davidson County (11)` / `Williamson County (3)`) linking directly to real local job write-ups (including Kawa's new `/blog/west-nashville-the-nations-37209-house-lock-rekey/` and `/blog/nashville-new-home-closing-home-warranty-lock-rekey-guide/`), backed by **4 real field job photo cards** (`West Nashville 37209`, `Brentwood 37027 BMW`, `Green Hills 37215 Detex`, `Franklin 37064 Rekey & Keypad`) and 4 natural FAQs synced 1:1 with `FAQPage` + `Service` (`23` `areaServed`) JSON-LD.
+  - Verified `npx astro build` (`61` pages), `tests/booking-photo.test.mjs` (`4/4` pass), `0` banned words, and `375x812` mobile viewport (`0` horizontal overflow, all 5 photos `HTTP 200`, `14`/`11`/`3` dynamic filter counts).
+
 ### 2026-12-06 (Night) — Master 2027–2030 Long-Term SEO Playbook & Nashville Home Warranty Lock Rekey Guide (`feat/long-term-playbook-and-home-warranty-rekey`)
 - **Created [`docs/LONG_TERM_SEO_PLAYBOOK.md`](./LONG_TERM_SEO_PLAYBOOK.md)**:
   - Documented the 4-Moat Master Long-Term SEO & AI Search Playbook (`2027–2030`): **(1)** Pre-Locksmith Panic-Symptom & Stamped `FCC ID` / Lock-Model Engine (`CarKeyEstimator.astro`, queued `on/after 2026-12-21`), **(2)** Verified Nashville Job Ledger, **(3)** 3-Way `208 Thompson Ln` (`$0` Walk-In Fee) vs. Mobile Van vs. Dealership + Tow Calculator, and **(4)** Closing-Day Homebuyer, Home Warranty Rekey & Local B2B Partner Flywheel.
