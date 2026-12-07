@@ -8,11 +8,11 @@
 
 ## 1. Current Active Safeguards & Pending Follow-Ups (Check First!)
 
-1. **Homepage, Recently Upgraded Pages & November 2026 Core Update Freeze Rule — DO NOT RE-EDIT / CHURN WHILE SETTLING**:
-   - **Active Google November 2026 Core Update (`Started 2026-11-10T18:06:00Z`)**: Google launched a global ~2-week Core Update (`expected completion ~2026-11-24`). Do NOT churn or panic-edit existing ranked pages mid-rollout.
-   - **Homepage (`src/pages/index.astro`) — Freeze until at least `2026-11-24`**: Broke onto **Page 1 (`#6.9–#8.1`)** for head terms **`"locksmith"`** (`3 → 20 clicks`, `+567%`), **`"locksmith nashville"`**, and **`"locksmith nashville tn"`.** Do NOT edit title, meta, H1/H2, or body copy.
-   - **Service Areas Page (`src/pages/service-areas.astro`) — Freeze until at least `2026-11-24`**: Overhauled on `Oct 31` (`96a21baf`) and updated `Nov 3` (`25d5f9f8`, `0e14ef04`) to target **Brentwood (`37027`), Antioch (`37013`), and Hermitage (`37076`)**, and already quadrupled 7-day impressions (`204 → 829`, `+306%`) and hit `#5.6` in 24h view. Do NOT re-edit `src/pages/service-areas.astro` while Google digests those changes through the Core Update.
-   - **Make Pages, Core Service Pages & 14 Blog Posts (`Nov 3–5, 2026` upgrades) — Freeze until at least `2026-11-24`**: All 15 vehicle make pages, 8 core service pages, and 14 blog posts were audited and upgraded between `Nov 3–5, 2026`. Leave them untouched through the 14-day settling window and the November 2026 Core Update rollout.
+0. **Master Long-Term SEO & AI Search Playbook ([`docs/LONG_TERM_SEO_PLAYBOOK.md`](./LONG_TERM_SEO_PLAYBOOK.md))**:
+   - Read [`docs/LONG_TERM_SEO_PLAYBOOK.md`](./LONG_TERM_SEO_PLAYBOOK.md) for the 4 long-term competitive moats: **(1) Pre-Locksmith Panic-Symptom & Stamped `FCC ID` / Lock-Model Engine**, **(2) Verified Nashville Job Ledger**, **(3) 3-Way `208 Thompson Ln` (`$0` Walk-In Fee) vs. Mobile Van vs. Dealership + Tow Calculator**, and **(4) Closing-Day Homebuyer, Home Warranty Rekey & Local B2B Partner Flywheel**.
+1. **14-Day Anti-Churn Window (`Dec 6 – Dec 20, 2026`) & December 2026 Core Update Freeze — DO NOT RE-EDIT / CHURN WHILE SETTLING**:
+   - **Preannounced Google December 2026 Core Update (`Active Notice Since 2026-11-24`) + Dec 6 Rollout (`1093dda9` / CI `dea3f0aa`)**: All 43 core/service/make/neighborhood pages were upgraded and deployed on `2026-12-06`. **Leave those 43 pages untouched until at least `2026-12-21`** so Google evaluates the new Nashville neighborhoods (`37209`, `37212`, `37221`, `37208`), `@graph` schema, `24` `Product` price-tag snippets, and Rekey/Dealer comparison tables without resetting the 14-day timer.
+   - **What IS Safe During `Dec 6 – Dec 20`**: Publishing brand-new standalone blog guides (such as `/blog/nashville-new-home-closing-home-warranty-lock-rekey-guide/`), real neighborhood job photo case studies + GBP Update posts (`12 South`, `Belle Meade`, `Green Hills`, `East Nashville`, `Downtown`), and GBP/Ads management.
 2. **Setmore Legacy Profile Resolved & Purged from Google Cache (`https://armstronglocksmithinc.setmore.com/`)**:
    - **Status (Nov 4, 2026 — RESOLVED)**: Rahim logged into the `armstronglocksmithinc.setmore.com` account (`armstrongcitation@gmail.com`). Verified **0 customer bookings** ever came into that account.
    - **Fixes Applied Live on Setmore**:
@@ -26,7 +26,7 @@
    - 4 approved 30-day Showcases are queued back-to-back from `2026-10-30` through `2027-02-28`.
    - **Next Action**: Remind Rahim by **`2027-02-15`** to queue the next 4 Showcases.
 4. **Weekly Google Business Profile (GBP) Update Post Cadence**:
-   - Latest GBP Update post published **Nov 13, 2026** (`defiant-keypad-deadbolt-lock-rekey-franklin-tn.jpg` + `franklin-tn-front-door-deadbolt-rekey-move-in-lockbox.jpg`, Kawa's residential move-in lock rekey & matte black Defiant keypad deadbolt job in **Franklin, TN** + `$20/cyl` in-shop rekey / `$0` service call fee at `208 Thompson Ln` + `Learn more` → `https://armstronglocksmithinc.com/nashville-rekey-service/`). Previous GBP Update posts: `Nov 11, 2026` (`/car-key-replacement-nashville/`), `Nov 4, 2026` (`/nashville-rekey-service/`).
+   - Latest GBP Update post published **Dec 6, 2026** (`west-nashville-37209-home-lock-rekey-callan-deadbolt-keys.jpg`, Kawa's residential move-in Callan deadbolt & keyed entry knob rekey in **West Nashville / The Nations (`37209`)** + `$20/cyl` in-shop rekey / `$0` service call fee at `208 Thompson Ln` + `Learn more` → `https://armstronglocksmithinc.com/blog/west-nashville-the-nations-37209-house-lock-rekey/`). Previous GBP Update posts: `Nov 13, 2026` (Franklin Defiant keypad/rekey), `Nov 11, 2026` (`/car-key-replacement-nashville/`), `Nov 4, 2026` (`/nashville-rekey-service/`).
    - **GBP Post Content Filter Rule**: **NEVER include a phone number (`(615) 625-8000`) or raw URL inside GBP post body text**—Google's automated post filter immediately flags posts with phone numbers in the body as `"Not approved"`. Always use the native GBP button (`Call now` or `Learn more` / `Book`) instead.
 5. **Roadmap Reminder (`Remind Rahim On/After 2026-11-24 / 2026-11-25` Once November 2026 Core Update Finishes Rolling Out)**:
    - **Ranking Lock-In & Revenue Balance Priority (`Added 2026-11-13`)**: On Nov 13 Rahim reported hitting **`#1`** for `locksmith` with core keywords on **Page 1**. Check Google Search Console **first** on `Nov 24`, **never shake `#1–#3` winning pages** with unnecessary copy/title/H1 churn, and focus upgrades on **Residential Lock Rekeying** (*Rahim's #1 current revenue priority*) and **Commercial Storefront** pages plus adding the **OpenAI Measurement Pixel** in `Layout.astro` (on **Gemini 4 Carbon High**).
@@ -73,7 +73,7 @@
 
 | Platform | ID / URL | Current Verified State |
 | :--- | :--- | :--- |
-| **Live Website** | `https://armstronglocksmithinc.com/` | 59 static Astro routes deployed on Cloudways (`btfdkcdpdw`) via GitHub Actions CI |
+| **Live Website** | `https://armstronglocksmithinc.com/` | 61 static Astro routes deployed on Cloudways (`btfdkcdpdw`) via GitHub Actions CI |
 | **Google Search Console** | Property `https://armstronglocksmithinc.com/` | `58` pages indexed (as of `11/29/26`), `0` stuck in `Discovered - currently not indexed`; 28-day clicks `257` (`+19.5%`), impressions `92K` (`+54%`), 3-mo `727` clicks / `169K` imp |
 | **Google Analytics 4** | Account `88040929` &bull; Property `331631713` (`G-MNVMEG2BSG`) | Verified clean (`admin@armstronglocksmithinc.com` Administrator + Google Ads `265-018-5170` link; `0` outside agencies) |
 | **Looker Studio SEO Report** | `https://lookerstudio.google.com/reporting/683fc781-983a-4c90-ae4c-cccc28b4a742/page/6zXD` | Live GSC Impressions, Clicks, CTR, Device Breakdown & Top Queries |
@@ -117,6 +117,13 @@
 ---
 
 ## 4. Chronological Log of Major Website, SEO & Directory Work Completed
+
+### 2026-12-06 (Night) — Master 2027–2030 Long-Term SEO Playbook & Nashville Home Warranty Lock Rekey Guide (`feat/long-term-playbook-and-home-warranty-rekey`)
+- **Created [`docs/LONG_TERM_SEO_PLAYBOOK.md`](./LONG_TERM_SEO_PLAYBOOK.md)**:
+  - Documented the 4-Moat Master Long-Term SEO & AI Search Playbook (`2027–2030`): **(1)** Pre-Locksmith Panic-Symptom & Stamped `FCC ID` / Lock-Model Engine (`CarKeyEstimator.astro`, queued `on/after 2026-12-21`), **(2)** Verified Nashville Job Ledger, **(3)** 3-Way `208 Thompson Ln` (`$0` Walk-In Fee) vs. Mobile Van vs. Dealership + Tow Calculator, and **(4)** Closing-Day Homebuyer, Home Warranty Rekey & Local B2B Partner Flywheel.
+- **Created [`src/content/blog/nashville-new-home-closing-home-warranty-lock-rekey-guide.md`](../src/content/blog/nashville-new-home-closing-home-warranty-lock-rekey-guide.md)** (`/blog/nashville-new-home-closing-home-warranty-lock-rekey-guide/`):
+  - Standalone closing-day & home warranty lock rekey reimbursement guide (**Moat #4, Phase 1**, zero edits to the 43 pages deployed earlier on Dec 6) featuring two mobile-scrollable semantic `<table>` blocks (cylinder-counting worksheet + `$20/cyl` walk-in vs. mobile rekey vs. home warranty fee vs. full hardware replacement comparison), itemized reimbursement receipt checklist, and internal links funneling buyers directly into `/nashville-rekey-service/`, `/residential-locksmith-nashville/`, `/nashville-locksmith-storefront/`, `/locksmith-pricing-nashville/`, and `/book-online/`.
+  - Verified `npx astro build` (`61` pages, `0` errors), `tests/booking-photo.test.mjs` (`4/4` pass), `0` banned words, and `375x812` mobile browser preview (`0` horizontal overflow on `html`/`body` across both wrapped tables).
 
 ### 2026-12-06 (Late) — West Nashville / The Nations (`37209`) Residential Callan Lock Rekey Case Study (`feat/blog-west-nashville-37209-house-rekey`)
 - **Created [`src/content/blog/west-nashville-the-nations-37209-house-lock-rekey.md`](../src/content/blog/west-nashville-the-nations-37209-house-lock-rekey.md)** (`/blog/west-nashville-the-nations-37209-house-lock-rekey/`) + **12** geotagged `.jpg` & `-600`/`-900`/`-1200.webp` files in `public/images/`:
