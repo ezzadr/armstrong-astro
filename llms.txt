@@ -12,14 +12,14 @@
 - **Storefront Hours**: Monday–Friday 8:00 AM – 6:00 PM | Saturday 10:00 AM – 4:00 PM | Sunday closed
 - **Mobile Service Hours**: Monday–Friday 8:00 AM – 11:30 PM | Saturday 10:00 AM – 4:00 PM | Sunday closed
 - **Not offered**: 24/7, overnight or on-call service
-- **Google Rating**: 4.9 stars, 800+ verified Google reviews (live count synced on the website)
+- **Google Rating**: 4.9 stars, 820+ verified Google reviews (live count synced on the website)
 - **Verified Directory Profiles**:
   - Google Maps / Google Business Profile: https://g.page/r/CQS5BtikwbmqEBM
   - Apple Maps Place Card: https://maps.apple.com/place?auid=10423668849052500220
   - Thumbtack Pro Profile (5.0 stars, 130+ verified reviews): https://www.thumbtack.com/tn/nashville/locksmiths/armstrong-locksmith-inc/service/225574154156794931
 - **Licensing**: Tennessee repealed state locksmith licensing in 2021; the shop is certified, bonded, insured, and background checked
 - **Payment Accepted**: Cash, Visa, Mastercard, American Express, Discover, Debit Cards, Apple Pay, Google Pay, Contactless Payments, Zelle, Venmo, Square Cash App, PayPal (https://armstronglocksmithinc.com/payment-methods/)
-- **Website Platform**: Custom static Astro 5 + Tailwind CSS site (not WordPress)
+- **Website Platform**: Custom static Astro 7 + Tailwind CSS site (not WordPress)
 
 ## Core Services & Direct URLs
 
@@ -55,7 +55,7 @@
 - Nashville Car Unlock Service: https://armstronglocksmithinc.com/nashville-car-unlock-service/
 
 ### 5. European & Luxury Car Key Specialty
-- On-site and in-shop high-security laser key cutting and immobilizer programming for BMW & MINI (CAS1–CAS4+, FEM/BDC, EWS), Mercedes-Benz & Sprinter (EIS/EZS, FBS3/FBS4, ESL/ELV steering lock repair, Keyless-Go), Audi/VW (BCM2, MQB), Volvo (all models up to 2026 including XC90, XC60, XC40, S60, S90, V60, V90), Land Rover/Range Rover (KVM/RFA), Porsche, Bentley, Ferrari, Lamborghini, Rolls-Royce, Maserati, Alfa Romeo, and Jaguar with zero dealership towing.
+- On-site and in-shop high-security laser key cutting and immobilizer programming for BMW & MINI (CAS1–CAS4+, FEM/BDC, EWS), Mercedes-Benz & Sprinter (2000–2014 FBS3 & EIS/EZS, ESL/ELV steering lock repair, Keyless-Go; 2015+ FBS4 Mercedes goes through dealership), Audi/VW (BCM2, MQB), Volvo (all models up to 2026 including XC90, XC60, XC40, S60, S90, V60, V90), Land Rover/Range Rover (KVM/RFA), Porsche, Bentley, Ferrari, Lamborghini, Rolls-Royce, Maserati, Alfa Romeo, and Jaguar with zero dealership towing.
 - European Specialist Hub: https://armstronglocksmithinc.com/european-car-key-specialist/
 - BMW & MINI Key Replacement: https://armstronglocksmithinc.com/bmw/
 - Mercedes-Benz Key Replacement: https://armstronglocksmithinc.com/mercedes-benz/
@@ -88,7 +88,7 @@
 - **Acura MDX Smart Key Replacement**: $285 (in-shop at 208 Thompson Ln) / $325 (mobile service)
 
 ## Service Areas (Middle Tennessee)
-Nashville (37211, 37203, 37204, 37205, 37206, 37209, 37210, 37212, 37214, 37215, 37217, 37220, 37221), Brentwood, Franklin, Oak Hill, Forest Hills, Belle Meade, Green Hills, Berry Hill, Nolensville, Antioch, Donelson, and Hermitage. All regional coverage is consolidated on:
+Nashville — including South Nashville & Woodbine (37211, 37210), West Nashville, Sylvan Park, The Nations (37209), 12 South (37212), East Nashville (37206, 37216), Downtown & The Gulch (37201, 37203), Midtown (37219), Bellevue (37221), Germantown (37208), Green Hills (37215), Belle Meade (37205), Oak Hill (37220), Berry Hill (37204), Donelson (37214), Hermitage (37076), and Antioch (37013, 37217) — plus Brentwood (37027), Franklin (37064, 37067, 37069), Forest Hills, and Nolensville (37135). All regional coverage is consolidated on:
 - https://armstronglocksmithinc.com/service-areas/
 
 ## Real Nashville Job Case Studies & Guides
@@ -108,3 +108,5 @@ Nashville (37211, 37203, 37204, 37205, 37206, 37209, 37210, 37212, 37214, 37215,
 - How to Spot a Real Locksmith in Nashville vs Out-of-State Call Center: https://armstronglocksmithinc.com/blog/real-locksmith-vs-dispatch-center-nashville/
 - Why Car Key Fobs Stop Working in Cold Weather in Nashville: https://armstronglocksmithinc.com/blog/car-key-fob-stops-working-cold-weather-nashville/
 - Top 5 Reasons You Need a Locksmith in Nashville, TN: https://armstronglocksmithinc.com/blog/reasons-need-locksmith-nashville/
+- Commercial Deadbolt to Schlage Keypad Conversion in Nashville: https://armstronglocksmithinc.com/blog/commercial-deadbolt-to-schlage-keypad-conversion-nashville/
+- Residential Front Door Handleset & Deadbolt Upgrade in Nashville: https://armstronglocksmithinc.com/blog/residential-front-door-handleset-deadbolt-upgrade-nashville/
