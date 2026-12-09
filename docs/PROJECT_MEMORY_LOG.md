@@ -118,6 +118,11 @@
 
 ## 4. Chronological Log of Major Website, SEO & Directory Work Completed
 
+### 2026-12-08 (Night) — Surgical Homepage `data-nosnippet` Button Fix for `(615) 625-8000Book` Google SERP Glitch (`fix/homepage-button-nosnippet`)
+- **Patched [`src/pages/index.astro`](../src/pages/index.astro)** (`+5/-5` lines, zero changes to `<title>`, `<h1>`, visible copy, layout, or schema):
+  - Added Google's official `data-nosnippet` attribute to the 4 UI button/form containers on `/` (Hero CTA buttons, Hero Quote Form card, Google Reviews Prev/Next/CTA buttons, and Final Call Banner buttons) plus explicit `{' '}` spacing between `Call (615) 625-8000` and `Book Online`, eliminating `CALL (615) 625-8000 Walk-In. Call (615) 625-8000Book` from Google's homepage snippet extractor (`0` `8000Book` matches verified in `dist/index.html`).
+  - **Queued for `2026-12-21` (Post-14-Day Freeze):** Add `data-nosnippet` + explicit button spacing to the remaining `23` inner service/make pages' Final CTA `Call (615) 625-8000` + `Book Online` button wrappers.
+
 ### 2026-12-07 (Early AM) — Humanized `/service-areas/` & Removed Triple Card+Table Repetition (`fix/humanize-service-areas`)
 - **Rebuilt [`src/pages/service-areas.astro`](../src/pages/service-areas.astro)** (`796 → 416` lines):
   - Eliminated triple city/card repetition (`3` top town cards + `14` cookie-cutter `Active Coverage` cards + duplicate `14`-row table) and the `7x` `"Brentwood, Antioch & Hermitage"` repetition.
