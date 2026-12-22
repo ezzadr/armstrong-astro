@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import YouTubeFacade from '../components/YouTubeFacade.astro';
 import ServiceReviews from '../components/ServiceReviews.astro';
+import RelatedPost from '../components/RelatedPost.astro';
 
 const seoTitle = "Land Rover & Range Rover Key Replacement Nashville TN";
 const seoDescription = "Range Rover, Defender, Discovery & Evoque smart key cutting and push-to-start fob programming in Nashville, TN without dealer towing. Call (615) 625-8000.";
@@ -80,7 +81,7 @@ const landRoverSchema = [
         "name": "Can you program a Range Rover or Land Rover smart key when all keys are lost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. While franchise dealerships often tell owners they have to replace the entire factory security computer when all keys are lost, we program new smart push-to-start fobs directly to your Land Rover or Range Rover on-site in Nashville."
+          "text": "Yes. On most Land Rover and Range Rover models we program new smart push-to-start fobs directly via the KVM module on-site without replacing your original computer, and on newer locked 2022–2026 Range Rover models we also perform in-house BCM and RFA module replacement and program two new smart keys at our 208 Thompson Ln shop without dealership delays."
         }
       },
       {
@@ -135,14 +136,14 @@ const landRoverSchema = [
           Lost your only Range Rover or Land Rover key, or need a spare push-to-start smart fob? We cut high-security emergency blades and program Range Rover, Defender, Discovery, Velar, and Evoque smart keys on-site across Greater Nashville — starting at <strong>$350+</strong> with no dealer tow.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-7">
+        <div data-nosnippet class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-7">
           <a 
             href="tel:6156258000" 
             class="px-8 py-4 rounded-xl bg-gold-metallic hover:bg-amber-400 text-slate-950 font-black text-base flex items-center justify-center gap-2.5 shadow-lg transition active:scale-95 whitespace-nowrap"
           >
             <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.2-.2 1 .4 2.1.6 3.2.6.7 0 1.2.5 1.2 1.2V20c0 .7-.5 1.2-1.2 1.2C10.9 21.2 2.8 13.1 2.8 3.2 2.8 2.5 3.3 2 4 2h3.2c.7 0 1.2.5 1.2 1.2 0 1.1.2 2.2.6 3.2.1.4 0 .9-.2 1.2L6.6 10.8Z"/></svg>
             <span>Call (615) 625-8000</span>
-          </a>
+          </a>{' '}
 
           <a href="/book-online/" class="px-7 py-4 rounded-xl bg-gold-metallic shadow-sharp-gold hover-lift-gold text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition active:scale-95 whitespace-nowrap">
             <span>Book Online Appointment</span>
@@ -523,8 +524,8 @@ const landRoverSchema = [
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
-            <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2">The dealer says I have to replace the car's security computer if all keys are lost. Is that true?</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">No. Franchise dealerships often tell owners the factory security computer must be replaced when all keys are lost. We program brand-new smart keys directly to your Land Rover or Range Rover without replacing your original parts.</p>
+            <h3 class="font-bold text-[#0f274a] text-sm sm:text-base mb-2">Can you program a Range Rover or Land Rover smart key when all keys are lost?</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Yes. On most Land Rover and Range Rover models we program brand-new smart fobs directly via the KVM module on-site without replacing your original parts. On newer locked 2022–2026 models where every key is lost, we also handle in-house <a href="/blog/2025-range-rover-sport-hybrid-all-keys-lost-nashville/" class="text-amber-700 font-bold underline hover:text-amber-800">BCM &amp; RFA module replacement and 2-key smart programming</a> right at our 208 Thompson Ln shop.</p>
           </div>
 
           <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
@@ -558,11 +559,11 @@ const landRoverSchema = [
           </p>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-3.5 w-full md:w-auto flex-shrink-0">
+        <div data-nosnippet class="flex flex-col sm:flex-row gap-3.5 w-full md:w-auto flex-shrink-0">
           <a href="tel:6156258000" class="px-8 py-4 rounded-xl bg-gold-metallic hover:bg-amber-400 text-slate-950 font-extrabold text-sm text-center shadow-lg transition active:scale-95 flex items-center justify-center gap-2 whitespace-nowrap">
             <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.2-.2 1 .4 2.1.6 3.2.6.7 0 1.2.5 1.2 1.2V20c0 .7-.5 1.2-1.2 1.2C10.9 21.2 2.8 13.1 2.8 3.2 2.8 2.5 3.3 2 4 2h3.2c.7 0 1.2.5 1.2 1.2 0 1.1.2 2.2.6 3.2.1.4 0 .9-.2 1.2L6.6 10.8Z"></path></svg>
             <span>Call (615) 625-8000</span>
-          </a>
+          </a>{' '}
           <a href="/book-online/" class="px-6 py-4 rounded-xl bg-gold-metallic shadow-sharp-gold hover-lift-gold text-slate-950 font-extrabold text-xs text-center shadow transition active:scale-95 flex items-center justify-center whitespace-nowrap">
             <span>Book Online</span>
           </a>
@@ -572,6 +573,11 @@ const landRoverSchema = [
     </div>
   </div>
   <ServiceReviews service="land-rover" label="Land Rover & Range Rover" />
+  <RelatedPost
+    href="/blog/2025-range-rover-sport-hybrid-all-keys-lost-nashville/"
+    title="2025 Range Rover Sport Hybrid All Keys Lost: BCM & RFA Replaced at 208 Thompson Ln"
+    blurb="A West Nashville owner brought their 2025 Range Rover Sport Hybrid to our shop with all keys lost. We replaced both the BCM and RFA modules and programmed two new smart keys without dealership delays."
+  />
 
   <script is:inline>
     document.querySelectorAll('[data-yt-facade]').forEach((el) => {

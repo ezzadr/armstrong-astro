@@ -119,8 +119,60 @@ const yearRanges = [
 
   </div>
 
+  <!-- Moat #1: Quick Dashboard Warning & Stamped FCC ID Lookup (Positioned directly above result panel so mobile results appear right under the user's thumb) -->
+  <div data-nosnippet class="mt-5 p-4 sm:p-5 bg-slate-50 border border-slate-200">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <label for="est-quick-input" class="text-xs font-black uppercase tracking-wider text-[#0f274a]">
+        Or Search Dashboard Warning / Key Fob FCC ID
+      </label>
+      <span class="text-[11px] font-semibold text-slate-500">
+        Instant Diagnosis &amp; Stock Check
+      </span>
+    </div>
+
+    <div class="relative flex items-center">
+      <input
+        id="est-quick-input"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder='Type "No Remote Detected", "Key Won&apos;t Turn", or FCC ID (HYQ14FBA, KR55WK49127)...'
+        class="w-full px-3.5 py-3 pr-16 bg-white border-2 border-slate-300 hover:border-amber-400 focus:border-[#0f274a] text-slate-900 font-semibold text-xs sm:text-sm outline-none transition shadow-sm"
+      />
+      <button
+        id="est-quick-clear"
+        type="button"
+        class="hidden absolute right-2 px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-extrabold uppercase tracking-wider cursor-pointer transition"
+      >
+        Clear
+      </button>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
+      <span class="text-[11px] font-bold text-slate-500 mr-0.5">Quick checks:</span>
+      <button type="button" data-quick-query="No Remote Detected" class="px-2.5 py-1 bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-400 text-slate-800 text-[11px] font-bold cursor-pointer transition">
+        &ldquo;No Remote Detected&rdquo;
+      </button>
+      <button type="button" data-quick-query="Key Won't Turn in Ignition" class="px-2.5 py-1 bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-400 text-slate-800 text-[11px] font-bold cursor-pointer transition">
+        Key Won&apos;t Turn
+      </button>
+      <button type="button" data-quick-query="2000-2014 Mercedes Steering Lock EIS ESL" class="px-2.5 py-1 bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-400 text-slate-800 text-[11px] font-bold cursor-pointer transition">
+        Mercedes Steering Lock (00–14)
+      </button>
+      <button type="button" data-quick-query="2025 Range Rover All Keys Lost BCM RFA" class="px-2.5 py-1 bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-400 text-slate-800 text-[11px] font-bold cursor-pointer transition">
+        Range Rover All Keys Lost
+      </button>
+      <button type="button" data-quick-query="HYQ14FBA" class="px-2.5 py-1 bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-400 text-slate-800 text-[11px] font-bold cursor-pointer transition">
+        FCC: HYQ14FBA
+      </button>
+      <button type="button" data-quick-query="M3N-A2C93142600" class="px-2.5 py-1 bg-white hover:bg-amber-50 border border-slate-300 hover:border-amber-400 text-slate-800 text-[11px] font-bold cursor-pointer transition">
+        FCC: M3N-A2C93142600
+      </button>
+    </div>
+  </div>
+
   <!-- Dynamic Live Estimation Result Panel -->
-  <div id="estimator-result-panel" class="mt-8 pt-6 border-t-2 border-slate-100 hidden transition-all duration-300">
+  <div id="estimator-result-panel" class="mt-6 pt-5 border-t-2 border-slate-100 hidden transition-all duration-300">
     <div class="bg-gradient-to-br from-[#07152b] via-[#0f274a] to-[#16335c] p-6 sm:p-8 text-white shadow-2xl border-t-4 border-amber-500">
       
       <!-- Result Top Badge & Title -->
@@ -169,9 +221,9 @@ const yearRanges = [
       </div>
 
       <!-- Action CTAs -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-4 border-t border-white/10">
+      <div data-nosnippet class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-4 border-t border-white/10">
         <div class="text-xs text-slate-300 font-medium max-w-md">
-          Want an exact price for your car? Call Rahim at (615) 625-8000 or text a photo of your VIN or key for a fast quote.
+          Want an exact flat price in 2 minutes? Snap &amp; text a photo of your key, fob back (FCC ID), or door lock to Rahim at <strong class="text-amber-300">(615) 625-8000</strong>.
         </div>
 
         <div class="flex flex-wrap items-center gap-3 shrink-0">
@@ -182,15 +234,15 @@ const yearRanges = [
           >
             <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.2-.2 1 .4 2.1.6 3.2.6.7 0 1.2.5 1.2 1.2V20c0 .7-.5 1.2-1.2 1.2C10.9 21.2 2.8 13.1 2.8 3.2 2.8 2.5 3.3 2 4 2h3.2c.7 0 1.2.5 1.2 1.2 0 1.1.2 2.2.6 3.2.1.4 0 .9-.2 1.2L6.6 10.8Z"/></svg>
             <span>Call (615) 625-8000</span>
-          </a>
+          </a>{' '}
 
           <a 
             href="sms:6156258000" 
             class="px-5 py-3.5 bg-gold-metallic shadow-sharp-gold hover-lift-gold text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 active:scale-95 transition"
           >
             <svg class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span>Text Photo</span>
-          </a>
+            <span>Text Photo (2-Min Quote)</span>
+          </a>{' '}
 
           <a href="/book-online/" class="px-5 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-sm uppercase tracking-wider flex items-center justify-center transition">
             Book Online
@@ -202,8 +254,13 @@ const yearRanges = [
   </div>
 
   <!-- Initial Callout Before Selection -->
-  <div id="estimator-prompt-placeholder" class="mt-6 p-6 bg-amber-50/70 border border-amber-200 text-center text-slate-700 text-xs sm:text-sm font-medium">
-    Select your <strong>Make</strong> and <strong>Model Year</strong> above to see if we can make your key, what you need to bring, and starting prices.
+  <div id="estimator-prompt-placeholder" class="mt-6 p-5 sm:p-6 bg-amber-50/70 border border-amber-200 text-center text-slate-700 text-xs sm:text-sm font-medium space-y-2">
+    <p>
+      Search your <strong>dashboard warning or stamped FCC ID</strong> above, or pick your <strong>Make &amp; Year</strong> to check fitment and starting prices.
+    </p>
+    <p data-nosnippet class="text-xs text-slate-600">
+      Don&apos;t know your key type? <a href="sms:6156258000" class="font-extrabold text-[#0f274a] underline hover:text-amber-700">Text a photo of your key or lock to (615) 625-8000</a> for a 2-minute flat quote ($0 service call fee at 208 Thompson Ln).
+    </p>
   </div>
 
 </div>
@@ -213,6 +270,9 @@ const yearRanges = [
     const makeSelect = document.getElementById('est-make-select');
     const yearSelect = document.getElementById('est-year-select');
     const sitSelect = document.getElementById('est-situation-select');
+    const quickInput = document.getElementById('est-quick-input');
+    const quickClear = document.getElementById('est-quick-clear');
+    const quickChips = document.querySelectorAll('[data-quick-query]');
     const resultPanel = document.getElementById('estimator-result-panel');
     const placeholder = document.getElementById('estimator-prompt-placeholder');
     
@@ -477,9 +537,354 @@ const yearRanges = [
       }
     }
 
-    makeSelect.addEventListener('change', updateEstimator);
-    yearSelect.addEventListener('change', updateEstimator);
-    sitSelect.addEventListener('change', updateEstimator);
+    function norm(s) {
+      return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    const quickDatabase = [
+      {
+        keys: ['noremotedetected', 'nokeydetected', 'keynotdetected', 'fobnotdetected', 'placekeyinbackupslot', 'holdkeyagainststartbutton'],
+        badgeState: 'green',
+        badge: 'Yes — Smart Fob Diagnosis & Programming',
+        title: 'Dashboard Warning: "No Remote Detected" / "Key Not Detected"',
+        col1: 'What Causes This Warning?',
+        desc1: 'Either your CR2032/CR2450 fob battery died, the proximity antenna inside your smart fob failed, or the car lost immobilizer sync after a jump-start or battery swap.',
+        col2: 'Starting Price & Savings',
+        desc2: 'Stop by 208 Thompson Ln ($0 walk-in service call fee) so we can test your fob frequency on the counter. Replacement push-to-start smart fobs start at $145+ ($180+ European) — 40% to 60% below dealership quotes.',
+        col3: 'Fast Next Step',
+        desc3: 'Hold your fob flat against the Start button to test the backup chip, or call/text a photo of your fob to (615) 625-8000 for on-site mobile van programming.'
+      },
+      {
+        keys: ['keywontturn', 'keywontturninignition', 'ignitionstuck', 'ignitionjammed', 'wornwafers', 'hondaignition', 'steeringwheeljammed'],
+        badgeState: 'green',
+        badge: 'Yes — Ignition & Door Cylinder Repair',
+        title: 'Mechanical Failure: Key Won\'t Turn in Ignition or Door Lock',
+        col1: 'What Causes It?',
+        desc1: 'Very common on Honda (Accord, Civic, CR-V, Pilot, Odyssey), Toyota, Ford, and GM vehicles: brass split-wafers inside the ignition cylinder wear down and catch against the key cuts.',
+        col2: 'Repair vs. Dealership Column Swap',
+        desc2: 'Dealerships quote $800 to $1,400+ to replace the entire lock set and force you to carry two different keys. We rebuild the worn ignition wafers matched to your original key cuts for a fraction of dealer cost.',
+        col3: 'Shop or Mobile Service',
+        desc3: 'Do not force or hammer the key (it can snap off inside). Text a photo or call (615) 625-8000 and our mobile van can repair the ignition right where your car is parked.'
+      },
+      {
+        keys: ['20002014mercedessteeringlockeisesl', 'eisesl', 'eslelv', 'mercedeseis', 'mercedessteeringlock', 'takekeyfromignition', 'mercedeskeyturnsbutwontstart', 'w204', 'w212', 'iyz3312', 'iyzdc07', 'iyzdc10', 'iyzdc11'],
+        badgeState: 'green',
+        badge: 'Yes — 2000 to 2014 Mercedes FBS3 & EIS/ESL Covered',
+        title: '2000–2014 Mercedes-Benz FBS3 Key, EIS Ignition & ESL Steering Lock',
+        col1: 'Can We Fix This In-House?',
+        desc1: 'Yes — for 2000–2014 Mercedes-Benz & Sprinter models (FCC IDs IYZ3312, IYZDC07/10/11), we program chrome FBS3 infrared smart keys and repair or emulate failed ESL/ELV steering locks and EIS switches. (2015+ FBS4 keys are dealer-only.)',
+        col2: 'Starting Price & Dealer Savings',
+        desc2: '2000–2014 Mercedes FBS3 smart keys start at $225+, saving hundreds to over $1,000 compared to towing to the dealership for a steering column replacement.',
+        col3: '208 Thompson Ln or Mobile Van',
+        desc3: 'Text your VIN or a photo of your chrome Mercedes fob to (615) 625-8000 for an exact 2-minute flat quote.'
+      },
+      {
+        keys: ['fbs4', '2015mercedes', '2016mercedes', '2017mercedes', '2018mercedes', '2019mercedes', '2020mercedes', '2021mercedes', '2022mercedes', '2023mercedes', '2024mercedes', '2025mercedes', 'iyzdc12k'],
+        badgeState: 'amber',
+        badge: '2015+ Mercedes FBS4: Dealership Only for New Keys',
+        title: '2015 & Newer Mercedes-Benz (FBS4 System)',
+        col1: 'Honest Locksmith Answer',
+        desc1: 'Mercedes locked 2015 and newer FBS4 key programming exclusively to franchise dealership servers. No independent locksmith can program a new 2015+ Mercedes key.',
+        col2: 'What We CAN Do on 2015+ Mercedes',
+        desc2: 'Locked your working key inside? We unlock 2015+ Mercedes doors 100% damage-free ($85+ using German Lishi decoders), and we swap cracked key shells at 208 Thompson Ln.',
+        col3: 'Have a 2000–2014 Mercedes?',
+        desc3: 'If your Mercedes is 2000–2014 (FBS3), we make both spare and All-Keys-Lost smart keys starting at $225+. Call (615) 625-8000 to verify your year by VIN.'
+      },
+      {
+        keys: ['2025rangeroverallkeyslostbcmrfa', 'rangeroverallkeyslost', 'landroverallkeyslost', 'bcmrfa', 'jlrkvm', 'kobjtf10a', 'kobjxf18a', 'ch2215k601'],
+        badgeState: 'green',
+        badge: 'Yes — Covered Up to 2026 (KVM, BCM & RFA In-House)',
+        title: 'Land Rover & Range Rover Smart Keys (Up to 2026 • KVM, BCM & RFA)',
+        col1: 'All Keys Lost & Spare Fobs',
+        desc1: 'Yes — we program Range Rover, Sport, Velar, Evoque, Defender & Discovery smart keys (FCC KOBJTF10A, KOBJXF18A, CH22-15K601) up to 2026, including in-house BCM & RFA module replacement when all keys are lost on newer 2022–2026 models.',
+        col2: 'Starting Price & Savings',
+        desc2: 'Range Rover & Land Rover smart proximity keys start at $350+ ($0 walk-in service call fee for spare keys at 208 Thompson Ln) — saving $400 to $1,000+ vs dealership waits.',
+        col3: 'How to Book',
+        desc3: 'Have 1 working key? Make a spare now before all-keys-lost requires BCM/RFA replacement! Text your VIN or key photo to (615) 625-8000.'
+      },
+      {
+        keys: ['immobilizeractive', 'securitylightflashing', 'antiTheftlight', 'padlocklight', 'carlightwithkey', 'transponderchip'],
+        badgeState: 'green',
+        badge: 'Yes — Immobilizer & Transponder Pairing',
+        title: 'Flashing Key / Padlock Light ("Immobilizer Active")',
+        col1: 'Why Your Engine Won\'t Stay Running',
+        desc1: 'Your car\'s anti-theft immobilizer is not reading the encrypted transponder chip inside the key head (common after a key shell breaks and the tiny glass/carbon chip falls out).',
+        col2: 'Starting Price & Savings',
+        desc2: 'Chipped transponder keys cut & programmed start at $95+, remote head keys at $120+, and smart fobs at $145+ — no tow truck to the dealer required.',
+        col3: 'Shop or Mobile Van',
+        desc3: 'Text a photo of your key and dashboard light to (615) 625-8000 or visit 208 Thompson Ln ($0 service call fee).'
+      },
+      {
+        keys: ['hyq14fba', 'hyq14fbc', 'hyq14fbe', 'hyq14acx', 'hyq14aab', 'hyq14aem', 'hyq12bdm', 'hyq12bby', 'mozb41tg', 'gq452t', 'gq43vt20t', 'toy48', 'toy43'],
+        badgeState: 'green',
+        badge: 'Yes — Toyota & Lexus FCC ID In Stock',
+        title: 'Toyota & Lexus Smart Fob / Remote Key (HYQ14FBA / HYQ14FBC / HYQ12BDM / GQ4-52T)',
+        col1: 'Matched Vehicle Family',
+        desc1: 'Fits Toyota Camry, RAV4, Highlander, Grand Highlander, Tacoma, Tundra, 4Runner, Corolla, Sienna, Prius & Lexus RX/ES/GX/NX/IS up to 2026 (including All-Keys-Lost immobilizer reset).',
+        col2: 'Upfront Nashville Pricing',
+        desc2: 'Chipped keys start at $95+, remote head keys (GQ4-52T / HYQ12BDM) at $120+, and push-to-start proximity fobs (HYQ14FBA / HYQ14FBC) at $145+ — 40% to 60% below dealer.',
+        col3: '$0 Walk-In Fee or Mobile Van',
+        desc3: 'Pull into 208 Thompson Ln ($0 walk-in service call fee) for a 15-minute spare, or call/text (615) 625-8000 for mobile dispatch anywhere in Middle TN.'
+      },
+      {
+        keys: ['m3na2c93142600', 'm3na2c31243300', 'm3n5wy8609', 'n5fa08tda', 'cwtwb1u793', 'oucd6000022', 'fdrs', 'startingsystemfault', 'hu101'],
+        badgeState: 'green',
+        badge: 'Yes — Ford & Lincoln Official FDRS Dealer Tool',
+        title: 'Ford & Lincoln Smart Fob / Flip Key (M3N-A2C93142600 / N5F-A08TDA / CWTWB1U793)',
+        col1: 'Matched Vehicle Family',
+        desc1: 'Fits Ford F-150, F-250/F-350 Super Duty, Bronco, Explorer, Expedition, Escape, Edge, Transit, Mustang & Lincoln up to 2026 using our official Ford FDRS factory diagnostic tool.',
+        col2: 'Upfront Nashville Pricing',
+        desc2: 'Transponder keys start at $95+, remote keys at $120+, and proximity smart fobs at $145+ — no dealership tow or 5-day service bay wait.',
+        col3: '$0 Walk-In Fee or Mobile Van',
+        desc3: 'Text a photo of the back of your Ford fob or VIN to (615) 625-8000 for a 2-minute flat quote, or visit 208 Thompson Ln.'
+      },
+      {
+        keys: ['kr5v2x', 'kr5v1x', 'mlbhlik61t', 'mlbhlik1t', 'n5fa08taa', 'acj932hk1210a', 'acj932hk1310a', 'cwtwb1u545', 'oucg8d380ha', 'hon66'],
+        badgeState: 'green',
+        badge: 'Yes — Honda & Acura Smart Fob / Remote In Stock',
+        title: 'Honda & Acura Key Fob (KR5V2X / MLBHLIK6-1T / N5F-A08TAA / ACJ932HK1210A)',
+        col1: 'Matched Vehicle Family',
+        desc1: 'Fits Honda Civic, Accord, CR-V, Pilot, Odyssey, HR-V, Ridgeline & Acura MDX, RDX, TLX up to 2026 — including Driver 1 / Driver 2 memory fobs and laser-cut HON66 blades.',
+        col2: 'Upfront Nashville Pricing',
+        desc2: 'Honda remote head keys start at $120+ and smart fobs at $145+ (Acura MDX smart key: $285 in-shop at 208 Thompson Ln / $325 mobile).',
+        col3: '$0 Walk-In Fee or Mobile Van',
+        desc3: 'Drive to 208 Thompson Ln ($0 service call fee) or text a photo of your fob back to (615) 625-8000 for same-day mobile service.'
+      },
+      {
+        keys: ['iyzc01c', 'gq453t', 'gq454t', 'm3n40821302', 'm3n5wy783x', 'oht692427aa', 'oht1130261', 'kobdt04a', 'fobik', 'winmodule', 'sip22', 'promaster'],
+        badgeState: 'green',
+        badge: 'Yes — Dodge, RAM, Jeep & Chrysler In Stock',
+        title: 'Dodge, RAM, Jeep & Chrysler Fob / FOBIK (IYZ-C01C / GQ4-53T / GQ4-54T / M3N-40821302)',
+        col1: 'Matched Vehicle Family',
+        desc1: 'Fits Ram 1500/2500/3500, Ram ProMaster vans, Jeep Wrangler, Grand Cherokee, Gladiator, Dodge Charger, Challenger, Durango & Chrysler Pacifica (including 2018–2026 SGW security gateway & WIN module issues).',
+        col2: 'Upfront Nashville Pricing',
+        desc2: 'FOBIK & remote keys start at $120+ and push-to-start proximity fobs at $145+ — 40% to 60% below Stellantis dealership quotes.',
+        col3: '$0 Walk-In Fee or Mobile Van',
+        desc3: 'Stop by 208 Thompson Ln ($0 walk-in service call fee) or text a photo of your FOBIK/fob to (615) 625-8000.'
+      },
+      {
+        keys: ['hyq1ea', 'hyq4ea', 'hyq1aa', 'hyq4aa', 'm3n32337100', 'ouc60270', 'kobgt04a', 'l2c0007t', 'b119', 'hu100'],
+        badgeState: 'green',
+        badge: 'Yes — Chevrolet, GMC, Cadillac & Buick In Stock',
+        title: 'GM / Chevy / GMC / Cadillac Smart Fob & Remote (HYQ1EA / HYQ4EA / M3N-32337100)',
+        col1: 'Matched Vehicle Family',
+        desc1: 'Fits Chevy Silverado, Tahoe, Suburban, Equinox, Malibu, GMC Sierra, Yukon, Acadia, Cadillac Escalade/XT5 & Buick models up to 2026.',
+        col2: 'Upfront Nashville Pricing',
+        desc2: 'Chipped keys start at $95+, flip/remote keys at $120+, and push-to-start smart fobs at $145+ — zero towing needed.',
+        col3: '$0 Walk-In Fee or Mobile Van',
+        desc3: 'Visit 208 Thompson Ln ($0 walk-in fee) or text a photo of your GM remote to (615) 625-8000 for an exact 2-minute quote.'
+      },
+      {
+        keys: ['kr5s180144014', 'kr5txn4', 'kr5txn7', 'kr55wk48903', 'kr55wk49622', 'cwtwb1u751', 'kbrastu15'],
+        badgeState: 'green',
+        badge: 'Yes — Nissan & Infiniti Smart Fob In Stock',
+        title: 'Nissan & Infiniti Intelligent Key (KR5S180144014 / KR55WK48903 / KR5TXN4)',
+        col1: 'Matched Vehicle Family',
+        desc1: 'Fits Nissan Altima, Rogue, Sentra, Maxima, Pathfinder, Murano, Frontier, Titan & Infiniti Q50/QX60/QX80 up to 2026.',
+        col2: 'Upfront Nashville Pricing',
+        desc2: 'Remote keys start at $120+ and Intelligent push-to-start fobs at $145+ — programmed on-site or at our Thompson Ln counter.',
+        col3: '$0 Walk-In Fee or Mobile Van',
+        desc3: 'Text a photo of your Nissan/Infiniti fob back to (615) 625-8000 for a 2-minute flat quote.'
+      },
+      {
+        keys: ['sy5hmfna04', 'sy5igfge04', 'tq8fob4f08', 'tq8fob4f11', 'tq8rke4f25', 'nyoseksam11atx', 'osloka360t'],
+        badgeState: 'green',
+        badge: 'Yes — Hyundai, Kia & Genesis Fobs Covered',
+        title: 'Hyundai, Kia & Genesis Flip / Smart Fob (SY5HMFNA04 / TQ8-FOB-4F08)',
+        col1: 'Matched Vehicle Family',
+        desc1: 'Fits Hyundai Tucson, Santa Fe, Palisade, Elantra, Sonata, Kia Telluride, Sorento, Sportage, K5, Forte, Soul & Genesis GV70/GV80/G80 up to 2026.',
+        col2: 'Upfront Nashville Pricing',
+        desc2: 'High-security flip keys start at $120+ and push-to-start smart fobs at $145+ — cut by VIN/lock code without dealership wait times.',
+        col3: '$0 Walk-In Fee or Mobile Van',
+        desc3: 'Bring your car to 208 Thompson Ln ($0 walk-in service call fee) or text your VIN/key photo to (615) 625-8000.'
+      },
+      {
+        keys: ['ygohuf5662', 'ygohuf5767', 'kr55wk49127', 'kr55wk49863', 'lx8fzv', 'nbgidgng1', 'fem', 'bdc', 'cas3', 'cas4', 'comfortaccess'],
+        badgeState: 'green',
+        badge: 'Yes — BMW & MINI Covered Up to 2026',
+        title: 'BMW & MINI Smart Key (YGOHUF5662 / YGOHUF5767 / KR55WK49127 / KR55WK49863)',
+        col1: 'CAS1–CAS4+, FEM & BDC Systems',
+        desc1: 'Covers BMW 3/4/5/7 Series, X1, X3, X5, X7 & MINI Cooper. Same-day programming on EWS/CAS/FEM/BDC models; 2020–2026 models ordered by VIN at our 208 Thompson Ln shop.',
+        col2: 'Upfront Nashville Pricing',
+        desc2: 'BMW & MINI smart keys start at $180+ (typically $195–$385), saving $300 to $650+ compared to BMW dealership quotes and towing.',
+        col3: 'Owner Verification Required',
+        desc3: 'Please bring a valid Driver\'s License and matching Vehicle Registration to 208 Thompson Ln, or text your VIN to (615) 625-8000.'
+      },
+      {
+        keys: ['iyzfbsb802', 'nbgfs12p71', 'nbg010180t', 'hlo1j0959753', 'myt4073a', 'bcm2', 'mqb'],
+        badgeState: 'green',
+        badge: 'Yes — Audi & Volkswagen Covered Up to 2026',
+        title: 'Audi & Volkswagen MQB / BCM2 Key (IYZFBSB802 / NBGFS12P71 / NBG010180T)',
+        col1: 'Dealer-Tool Immobilizer Sync',
+        desc1: 'Covers Audi Q3, Q5, Q7, Q8, A3, A4, A6 & VW Atlas, Tiguan, Jetta, Golf, Passat up to 2026 (both spare keys and All Keys Lost).',
+        col2: 'Upfront Nashville Pricing',
+        desc2: 'Audi & VW flip and proximity smart keys start at $180+ — 40% to 60% below dealership parts + diagnostic labor.',
+        col3: 'What to Bring',
+        desc3: 'Valid Driver\'s License and matching Vehicle Registration required. Visit 208 Thompson Ln or text (615) 625-8000.'
+      },
+      {
+        keys: ['yg0huf8423', 'ygohuf8423', 'kr55wk49264', 'lqnp2tapu', 'xc90', 'xc60', 'xc40'],
+        badgeState: 'green',
+        badge: 'Yes — All Volvo Models Covered Up to 2026',
+        title: 'Volvo Smart Proximity Key (YG0HUF8423 / KR55WK49264)',
+        col1: 'Full Volvo CEM Coverage',
+        desc1: 'Covers Volvo XC90, XC60, XC40, S60, S90, V60 & V90 all the way up to 2026 models for both spare fobs and All Keys Lost.',
+        col2: 'Upfront Nashville Pricing',
+        desc2: 'Volvo smart keys start at $180+ — programmed same-day in-house at 208 Thompson Ln ($0 walk-in fee) or by mobile van.',
+        col3: 'Fast 2-Minute Quote',
+        desc3: 'Text your Volvo year, model, or fob photo to (615) 625-8000 for an upfront flat quote.'
+      },
+      {
+        keys: ['hyq14ahk', 'hyq14ahc', 'cwtwb1u811', 'wazske13d01', 'wazske13d02', 'wazske13d03'],
+        badgeState: 'green',
+        badge: 'Yes — Subaru & Mazda Smart Fobs In Stock',
+        title: 'Subaru & Mazda Smart Key Fob (HYQ14AHK / WAZSKE13D01–03)',
+        col1: 'Matched Vehicle Family',
+        desc1: 'Covers Subaru Outback, Forester, Crosstrek, Ascent & Mazda CX-5, CX-9, CX-30, CX-50, CX-90, Mazda3 up to 2026.',
+        col2: 'Upfront Nashville Pricing',
+        desc2: 'Remote keys start at $120+ and proximity push-to-start fobs at $145+ — 40% to 60% below dealership pricing.',
+        col3: '$0 Walk-In Fee or Mobile Van',
+        desc3: 'Pull up to 208 Thompson Ln ($0 walk-in service call fee) or text a photo of your fob to (615) 625-8000.'
+      },
+      {
+        keys: ['brokenkey', 'snappedkey', 'crackedfob', 'brokenshell', 'keybrokeinlock', 'keybrokeinignition'],
+        badgeState: 'green',
+        badge: 'Yes — Broken Key Extraction & Shell Swap',
+        title: 'Snapped Key Blade or Cracked Fob Shell',
+        col1: 'Don\'t Pay for a Whole New Electronic Key',
+        desc1: 'If your remote buttons and car start still work, we move your original circuit board into a fresh shell and cut a new blade while you wait. If the blade snapped inside your lock or ignition, we extract it cleanly.',
+        col2: 'Upfront Shop Savings',
+        desc2: 'Walk-ins at 208 Thompson Ln carry a $0 service call fee — saving hundreds compared to dealerships that refuse to replace just a plastic shell.',
+        col3: 'Fastest Fix',
+        desc3: 'Snap a photo of your broken key or lock and text it to (615) 625-8000 for a 2-minute flat price.'
+      },
+      {
+        keys: ['lockedout', 'keyslockedin', 'keylockedintrunk', 'deadlock', 'unlockcar'],
+        badgeState: 'green',
+        badge: 'Yes — 100% Damage-Free Vehicle Unlock',
+        title: 'Keys Locked Inside Cabin or Trunk (All Makes & Years)',
+        col1: 'Zero Paint or Weatherseal Damage',
+        desc1: 'We unlock standard and deadlocked European doors cleanly using German Lishi keyway decoders and professional air-wedge tools.',
+        col2: 'Upfront Starting Price',
+        desc2: 'Standard car lockouts start at $65+ and high-security / European deadlocks (BMW, Mercedes, Audi, Lexus, Porsche, Range Rover) start at $85+.',
+        col3: 'Immediate Dispatch',
+        desc3: 'Call (615) 625-8000 now and we will send Rahim, Kawa, or Sako straight to your parking lot or driveway.'
+      }
+    ];
+
+    function runQuickLookup(rawQuery) {
+      const trimmed = String(rawQuery || '').trim();
+      if (quickClear) {
+        if (trimmed) quickClear.classList.remove('hidden');
+        else quickClear.classList.add('hidden');
+      }
+
+      if (!trimmed) {
+        if (makeSelect.value && yearSelect.value) {
+          updateEstimator();
+        } else {
+          resultPanel.classList.add('hidden');
+          placeholder.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const q = norm(trimmed);
+      if (q.length < 2) return;
+
+      placeholder.classList.add('hidden');
+      resultPanel.classList.remove('hidden');
+
+      let matched = null;
+      for (let i = 0; i < quickDatabase.length; i++) {
+        const entry = quickDatabase[i];
+        for (let j = 0; j < entry.keys.length; j++) {
+          const k = entry.keys[j];
+          if (k.includes(q) || q.includes(k)) {
+            matched = entry;
+            break;
+          }
+        }
+        if (matched) break;
+      }
+
+      // Also fall back to matching vehicle make names typed in the search box
+      if (!matched) {
+        for (let i = 0; i < makeSelect.options.length; i++) {
+          const optVal = makeSelect.options[i].value;
+          if (optVal && optVal !== 'Other Make' && q.includes(norm(optVal))) {
+            makeSelect.value = optVal;
+            if (!yearSelect.value) yearSelect.value = '2021-2026';
+            updateEstimator();
+            return;
+          }
+        }
+      }
+
+      if (matched) {
+        setBadge(matched.badgeState, matched.badge);
+        if (resultTitle) resultTitle.textContent = matched.title;
+        if (col1Label) col1Label.textContent = matched.col1;
+        if (techDesc) techDesc.textContent = matched.desc1;
+        if (col2Label) col2Label.textContent = matched.col2;
+        if (savingsDesc) savingsDesc.textContent = matched.desc2;
+        if (col3Label) col3Label.textContent = matched.col3;
+        if (dispatchDesc) dispatchDesc.textContent = matched.desc3;
+      } else {
+        setBadge('amber', 'Text Photo of Fob / FCC ID for 2-Min Check');
+        if (resultTitle) resultTitle.textContent = `Lookup: "${trimmed}" — Send Photo for Instant Stock & Price Check`;
+        if (col1Label) col1Label.textContent = 'We Stock Hundreds of Unlisted FCC IDs';
+        if (techDesc) techDesc.textContent = 'There are over 600 OEM key fob FCC IDs and immobilizer variations across American, Asian, and European vehicles up to 2026.';
+        if (col2Label) col2Label.textContent = 'Upfront Starting Ranges';
+        if (savingsDesc) savingsDesc.textContent = 'Chipped keys start at $95+, remote head keys at $120+, smart fobs at $145+, and European smart keys at $180+ ($0 service call fee at 208 Thompson Ln).';
+        if (col3Label) col3Label.textContent = 'Fastest 2-Minute Answer';
+        if (dispatchDesc) dispatchDesc.textContent = 'Snap a clear photo of the back of your key fob (or your dashboard warning / VIN sticker) and text it to (615) 625-8000 — Rahim will confirm exact stock and flat pricing right away.';
+      }
+    }
+
+    if (quickInput) {
+      quickInput.addEventListener('input', function () {
+        runQuickLookup(quickInput.value);
+      });
+    }
+    if (quickClear && quickInput) {
+      quickClear.addEventListener('click', function () {
+        quickInput.value = '';
+        runQuickLookup('');
+        quickInput.focus();
+      });
+    }
+    quickChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        const val = chip.getAttribute('data-quick-query') || '';
+        if (quickInput) {
+          quickInput.value = val;
+          runQuickLookup(val);
+        }
+      });
+    });
+
+    makeSelect.addEventListener('change', function () {
+      if (quickInput && quickInput.value) {
+        quickInput.value = '';
+        if (quickClear) quickClear.classList.add('hidden');
+      }
+      updateEstimator();
+    });
+    yearSelect.addEventListener('change', function () {
+      if (quickInput && quickInput.value) {
+        quickInput.value = '';
+        if (quickClear) quickClear.classList.add('hidden');
+      }
+      updateEstimator();
+    });
+    sitSelect.addEventListener('change', function () {
+      if (quickInput && quickInput.value) {
+        quickInput.value = '';
+        if (quickClear) quickClear.classList.add('hidden');
+      }
+      updateEstimator();
+    });
 
     // If initial make is selected via prop, pre-select default year to show instant preview
     if (makeSelect.value && !yearSelect.value) {

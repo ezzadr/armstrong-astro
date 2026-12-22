@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import MobileCallBar from '../components/MobileCallBar.astro';
 import BackToTop from '../components/BackToTop.astro';
 import PromoPopup from '../components/PromoPopup.astro';
-import { getReviewStats } from '../lib/reviewStats.mjs';
+import { getReviewStats, getLiveReviews } from '../lib/reviewStats.mjs';
 import { HOURS } from '../data/hours.mjs';
 
 // Live-synced at build time (see src/lib/reviewStats.mjs). Feeds the schema
@@ -13,6 +13,25 @@ import { HOURS } from '../data/hours.mjs';
 // without a manual edit on every deploy. Schema gets the exact count; the
 // visible "790+" style figure is reviewCount.
 const { exactReviewCount, ratingValue } = await getReviewStats();
+const liveReviews = await getLiveReviews();
+const productSchemaReviews = (Array.isArray(liveReviews) ? liveReviews : [])
+  .filter((r: any) => r && r.author_name && r.text && Number(r.rating) >= 4)
+  .sort((a: any, b: any) => String(b.text).length - String(a.text).length)
+  .slice(0, 3)
+  .map((r: any) => ({
+    "@type": "Review",
+    "author": {
+      "@type": "Person",
+      "name": String(r.author_name).trim()
+    },
+    "reviewRating": {
+      "@type": "Rating",
+      "ratingValue": String(r.rating),
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "reviewBody": String(r.text).replace(/\s+/g, " ").trim()
+  }));
 
 export interface Props {
   title: string;
@@ -369,6 +388,63 @@ const baseBusinessSchema = {
   }
 };
 
+function getDefaultOfferCount(item: Record<string, any>): string {
+  const id = String(item['@id'] || item.url || '').toLowerCase();
+  if (id.includes('lockout') || id.includes('unlock')) return "3";
+  if (
+    id.includes('automotive-locksmith') ||
+    id.includes('car-key-replacement-nashville') ||
+    id.includes('dealer-key') ||
+    id.includes('european-car-key-specialist') ||
+    id.includes('key-fob-replacement') ||
+    id.includes('commercial-locksmith') ||
+    id.includes('residential-locksmith') ||
+    id.includes('nashville-locksmith-storefront')
+  ) {
+    return "6";
+  }
+  return "4";
+}
+
+function enrichProductSchemaItem(item: Record<string, any>): Record<string, any> {
+  const rawType = item['@type'];
+  const isProduct =
+    rawType === 'Product' ||
+    (Array.isArray(rawType) && rawType.includes('Product'));
+  if (!isProduct) return item;
+
+  const enriched: Record<string, any> = { ...item };
+
+  if (
+    enriched.offers &&
+    typeof enriched.offers === 'object' &&
+    !Array.isArray(enriched.offers) &&
+    enriched.offers['@type'] === 'AggregateOffer' &&
+    !enriched.offers.offerCount
+  ) {
+    enriched.offers = {
+      ...enriched.offers,
+      offerCount: getDefaultOfferCount(enriched)
+    };
+  }
+
+  if (!enriched.aggregateRating) {
+    enriched.aggregateRating = {
+      "@type": "AggregateRating",
+      "ratingValue": ratingValue,
+      "reviewCount": exactReviewCount,
+      "bestRating": "5",
+      "worstRating": "1"
+    };
+  }
+
+  if (!enriched.review && productSchemaReviews.length > 0) {
+    enriched.review = productSchemaReviews;
+  }
+
+  return enriched;
+}
+
 function normalizeSchemaItems(input: unknown): Record<string, any>[] {
   if (!input) return [];
   const list = Array.isArray(input) ? input : [input];
@@ -380,7 +456,7 @@ function normalizeSchemaItems(input: unknown): Record<string, any>[] {
       out.push(...normalizeSchemaItems(obj['@graph']));
     } else {
       const { '@context': _ctx, ...rest } = obj;
-      out.push(rest);
+      out.push(enrichProductSchemaItem(rest));
     }
   }
   return out;
