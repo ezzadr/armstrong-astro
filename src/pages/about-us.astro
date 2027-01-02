@@ -1,12 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ServiceReviews from '../components/ServiceReviews.astro';
 import { storeWeekdays, storeSaturday, mobileWeekdays, mobileSaturday, mobileUntil } from '../data/hours.mjs';
 import { getReviewStats } from '../lib/reviewStats.mjs';
 
 const { reviewCount, ratingValue } = await getReviewStats();
 
 const seoTitle = "About Armstrong Locksmith Nashville | Owner Rahim Ezzadpanah";
-const seoDescription = "Meet Rahim Ezzadpanah, owner of Armstrong Locksmith. 20+ years security experience, real shop on Thompson Ln, Certified & Insured. Call (615) 625-8000.";
+const seoDescription = "Meet Rahim Ezzadpanah, owner of Armstrong Locksmith in Nashville. Over 20 years of hands-on experience, walk-in shop at 208 Thompson Ln, certified & insured.";
 const aboutSchema = [
   {
     "@context": "https://schema.org",
@@ -15,184 +16,334 @@ const aboutSchema = [
       "@type": "Person",
       "@id": "https://armstronglocksmithinc.com/#rahim",
       "name": "Rahim Ezzadpanah",
-      "jobTitle": "Master Locksmith & Owner",
+      "jobTitle": "Owner & Master Locksmith",
       "url": "https://armstronglocksmithinc.com/about-us/",
-      "image": "https://armstronglocksmithinc.com/images/rahim-ezzadpanah-the-owner-of-armstrong-locksmith.jpeg",
+      "image": "https://armstronglocksmithinc.com/images/rahim-duplicating-residential-key-armstrong-locksmith-shop-nashville-tn.jpg",
       "worksFor": { "@id": "https://armstronglocksmithinc.com/#locksmith" },
       "knowsAbout": [
-        "Car Key Replacement (American, Asian & European)",
+        "Automotive Car Key Replacement & Smart Key Programming",
+        "European & Exotic Car Key Programming",
         "Residential Lock Rekeying & Deadbolt Installation",
-        "Commercial Storefront Door Hardware & Master Key Systems",
-        "European & Exotic Car Key Programming (BMW, Mercedes-Benz, Audi, VW, Volvo up to 2026, Land Rover, Porsche, Bentley, Ferrari, Lamborghini, Rolls-Royce)"
+        "Commercial Storefront Locks & Master Key Systems"
       ]
     }
   }
 ];
 ---
 
-<Layout title={seoTitle} description={seoDescription} canonical="/about-us/" schema={aboutSchema} image="/images/rahim-ezzadpanah-the-owner-of-armstrong-locksmith.jpeg">
-  
+<Layout title={seoTitle} description={seoDescription} canonical="/about-us/" schema={aboutSchema} image="/images/rahim-duplicating-residential-key-armstrong-locksmith-shop-nashville-tn.jpg">
+
   <header class="relative bg-showroom text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-4 border-amber-500 overflow-hidden">
-    <div class="max-w-7xl mx-auto text-left">
+    <div class="max-w-6xl mx-auto text-left">
       <span class="text-xs font-bold uppercase tracking-wider text-amber-300 block mb-2">Our Story</span>
-      <h1 class="text-3xl sm:text-5xl font-black font-heading font-black uppercase text-white tracking-tight">
-        Meet Rahim & The Armstrong Locksmith Family
+      <h1 class="text-3xl sm:text-5xl font-heading font-black uppercase text-white tracking-tight leading-tight max-w-4xl">
+        Meet Rahim &amp; The Armstrong Locksmith Family
       </h1>
-      <p class="text-slate-200 text-sm sm:text-base max-w-2xl mt-2 font-light">
-        A real, local Nashville locksmith with over two decades of craftsmanship, dedicated to transparent pricing and dependable security.
+      <p class="text-slate-200 text-sm sm:text-base max-w-2xl mt-3 leading-relaxed">
+        Over 20 years of hands-on locksmith work in the field, and a real walk-in shop on Thompson Lane in Nashville since 2015. No call centers, no surprise fees.
       </p>
+      <div data-nosnippet class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-6">
+        <a href="tel:6156258000" class="px-6 py-3 rounded-xl bg-gold-metallic text-slate-950 font-extrabold text-sm inline-flex items-center justify-center transition active:scale-95 whitespace-nowrap">
+          Call or Text (615) 625-8000
+        </a>
+        <a href="/book-online/" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/30 text-white font-bold text-sm inline-flex items-center justify-center transition whitespace-nowrap">
+          Book Online
+        </a>
+      </div>
     </div>
   </header>
 
   <!-- Founder Story Section -->
-  <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 lg:px-8 border-b border-slate-200">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-      
-      <!-- Photo -->
-      <div class="lg:col-span-5 flex flex-col gap-4">
-        <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-xl">
-          <picture>
-            <source type="image/webp" srcset="/images/rahim-ezzadpanah-the-owner-of-armstrong-locksmith-600.webp 600w, /images/rahim-ezzadpanah-the-owner-of-armstrong-locksmith-1200.webp 1200w" sizes="(max-width: 640px) 100vw, 600px" />
-            <img 
-            src="/images/rahim-ezzadpanah-the-owner-of-armstrong-locksmith.jpeg" 
-            alt="Rahim Ezzadpanah, Owner of Armstrong Locksmith Nashville"
-            class="w-full h-auto object-cover"
-            width="600"
-            height="400"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
-          </picture>
-          <div class="p-4 bg-slate-50 border-t border-slate-200 text-center">
-            <p class="text-base font-bold text-[#0f274a] font-heading font-black uppercase">Rahim Ezzadpanah</p>
-            <span class="text-xs text-slate-500 font-medium">Founder & Master Locksmith</span>
-          </div>
-        </div>
+  <section class="py-14 sm:py-20 bg-white px-4 sm:px-6 lg:px-8 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-        <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-md">
+      <!-- Real Shop Portrait -->
+      <div class="lg:col-span-5">
+        <div class="rounded-xl overflow-hidden border border-slate-200 shadow-luxury-card bg-white">
           <picture>
-            <source type="image/webp" srcset="/images/ARMSTRONG-LOCKSMITH-KEY-MACHINES-INSIDE-THE-SHOP-600.webp 600w, /images/ARMSTRONG-LOCKSMITH-KEY-MACHINES-INSIDE-THE-SHOP-1200.webp 1200w" sizes="(max-width: 640px) 100vw, 600px" />
-            <img 
-            src="/images/ARMSTRONG-LOCKSMITH-KEY-MACHINES-INSIDE-THE-SHOP.jpg" 
-            alt="Key Cutting Equipment Inside Armstrong Locksmith Shop"
-            class="w-full h-44 object-cover"
-            width="600"
-            height="176"
-            loading="lazy"
-          />
+            <source type="image/webp" srcset="/images/rahim-duplicating-residential-key-armstrong-locksmith-shop-nashville-tn-600.webp 600w, /images/rahim-duplicating-residential-key-armstrong-locksmith-shop-nashville-tn-900.webp 900w, /images/rahim-duplicating-residential-key-armstrong-locksmith-shop-nashville-tn-1200.webp 1200w" sizes="(max-width: 1024px) 100vw, 480px" />
+            <img
+              src="/images/rahim-duplicating-residential-key-armstrong-locksmith-shop-nashville-tn.jpg"
+              alt="Rahim Ezzadpanah cutting a key inside the Armstrong Locksmith shop at 208 Thompson Ln in Nashville"
+              class="w-full h-auto aspect-[4/3] object-cover object-top"
+              width="1280"
+              height="960"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
           </picture>
-          <div class="p-2.5 bg-slate-50 text-[11px] font-bold text-slate-700 text-center border-t border-slate-200">
-            Our Walk-In Locksmith Shop at 208 Thompson Ln
+          <div class="p-3.5 bg-slate-50 border-t border-slate-200 text-center">
+            <p class="text-sm font-heading font-black uppercase text-[#0f274a]">Rahim Ezzadpanah</p>
+            <span class="text-xs text-slate-600 font-medium block mt-0.5">Owner &amp; Master Locksmith &bull; 208 Thompson Ln</span>
           </div>
         </div>
       </div>
 
-      <!-- Bio Story -->
-      <div class="lg:col-span-7 flex flex-col gap-5 text-slate-800 leading-relaxed text-sm sm:text-base">
-        <h2 class="text-2xl sm:text-3xl font-bold text-[#0f274a] font-heading font-black uppercase">
-          Founded in Nashville in 2015 on Principles of Honesty & Craftsmanship
+      <!-- Plain-English Owner Story -->
+      <div class="lg:col-span-7 flex flex-col gap-4 text-slate-700 leading-relaxed text-sm sm:text-base">
+        <h2 class="text-2xl sm:text-3xl font-heading font-black uppercase text-[#0f274a] leading-tight">
+          Why I Opened a Real Shop on Thompson Lane
         </h2>
 
         <p>
-          With over 20 years of hands-on experience in the locksmith industry, I founded Armstrong Locksmith in 2015 to give Nashville a reliable, honest security partner. After years of working for another local company, I realized that our community needed a real physical storefront they could visit on Thompson Lane—not an anonymous call center with hidden fees.
+          I have been working on locks and car keys for over 20 years. Before opening my own doors, I spent years working in the field for another local company and kept seeing the same problem: people calling a locksmith online, reaching an out-of-state call center, and getting hit with a surprise bill once a subcontractor pulled up.
         </p>
 
         <p>
-          Our team handles everyday American and Asian car keys (Ford, Chevy, GMC, Dodge, RAM, Jeep, Toyota, Lexus, Honda, Acura, Nissan, Hyundai, Kia), residential lock re-keys, and commercial door hardware daily—along with my personal specialty in <strong>European and exotic automotive keys (including BMW, Mercedes-Benz, Audi, VW, Volvo up to 2026, Land Rover, Porsche, Bentley, Ferrari, Lamborghini, and Rolls-Royce)</strong> right at our walk-in shop or via our mobile locksmith vans.
+          In 2015, I started Armstrong Locksmith Inc in Nashville to do things differently. We opened a physical walk-in counter at 208 Thompson Lane so you always know where to find us, who is working on your car or home, and what the job will cost before we touch a lock.
+        </p>
+
+        <p>
+          When you stop by the shop, there is no service call fee. You can get a house lock cylinder rekeyed at the counter for $20, copy a spare key while you wait, or bring in your car so we can program a replacement fob right in our parking lot. Most of our work comes from everyday cars, homes, and local storefronts, and I also handle tougher European and exotic key jobs that many shops turn away.
         </p>
 
         <!-- Stats -->
-        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-100 text-center">
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="text-2xl font-bold text-[#0f274a] block font-heading font-black uppercase">20+</span>
-            <span class="text-xs text-slate-500">Years Experience</span>
+        <div class="grid grid-cols-3 gap-3 pt-5 mt-2 border-t border-slate-200 text-center">
+          <div class="p-3 sm:p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-xl sm:text-2xl font-heading font-black text-[#0f274a] block leading-tight">20+</span>
+            <span class="text-[11px] sm:text-xs font-semibold text-slate-600 block mt-1">Years in the Field</span>
           </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="text-2xl font-bold text-amber-600 block font-heading font-black uppercase">100%</span>
-            <span class="text-xs text-slate-500">Insured & Certified</span>
+          <div class="p-3 sm:p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-xl sm:text-2xl font-heading font-black text-amber-600 block leading-tight">2015</span>
+            <span class="text-[11px] sm:text-xs font-semibold text-slate-600 block mt-1">Shop Opened</span>
           </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <span class="text-2xl font-bold text-[#0f274a] block font-heading font-black uppercase">2015</span>
-            <span class="text-xs text-slate-500">Store Established</span>
+          <div class="p-3 sm:p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="text-xl sm:text-2xl font-heading font-black text-[#0f274a] block leading-tight">{ratingValue} &#9733;</span>
+            <span class="text-[11px] sm:text-xs font-semibold text-slate-600 block mt-1"><span class="arm-review-count">{reviewCount}+</span> Reviews</span>
           </div>
         </div>
-
       </div>
 
     </div>
   </section>
 
-  <!-- Official Company Fact Sheet (Structured for Google Search & AI Overview Accuracy) -->
-  <section class="py-16 sm:py-20 bg-slate-50 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
+  <!-- Our Local Crew Section -->
+  <section class="py-14 sm:py-20 bg-slate-50 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
     <div class="max-w-6xl mx-auto">
-      <div class="mb-10">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 block mb-1">Verified Nashville Business Directory</span>
-        <h2 class="text-2xl sm:text-4xl font-bold font-heading font-black uppercase text-[#0f274a]">
-          Armstrong Locksmith Inc — Official Company Facts &amp; Hours
+      <div class="mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 block mb-1">Our Local Crew</span>
+        <h2 class="text-2xl sm:text-3xl font-heading font-black uppercase text-[#0f274a] leading-tight">
+          Real Technicians, Real Shop &amp; Mobile Vans
         </h2>
-        <p class="text-xs sm:text-sm text-slate-600 mt-2 max-w-3xl">
-          Direct reference guide for customers: our physical Nashville storefront address, official contact &amp; online booking links, exact operating hours, and full list of automotive, residential, and commercial services.
+        <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl leading-relaxed">
+          When you call Armstrong Locksmith, you speak directly with our own team here in Nashville. We do not sell leads or pass your job off to strangers.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-slate-700">
-        <!-- 1. Contact & Location -->
-        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 border-t-4 border-t-amber-500 shadow-sm space-y-3">
-          <h3 class="text-lg font-extrabold text-[#0f274a] font-heading uppercase">Contact &amp; Location</h3>
-          <ul class="space-y-2 leading-relaxed">
-            <li><strong>Walk-In Storefront Address:</strong> <a href="/nashville-locksmith-storefront/" class="text-[#0f274a] font-semibold hover:text-amber-600 underline">208 Thompson Ln, Nashville, TN 37211</a> (South Nashville / Woodbine — free self-parking lot, <strong>$0 walk-in service call fee</strong>)</li>
-            <li><strong>Phone (Call or Text):</strong> <a href="tel:6156258000" class="text-emerald-700 font-bold hover:underline">(615) 625-8000</a></li>
-            <li><strong>Official Business Email:</strong> <a href="mailto:locksmith@armstronglocksmithinc.com" class="text-emerald-700 font-bold hover:underline">locksmith@armstronglocksmithinc.com</a></li>
-            <li><strong>Official Website:</strong> <a href="https://armstronglocksmithinc.com/" class="text-[#0f274a] font-semibold hover:text-amber-600 underline">armstronglocksmithinc.com</a></li>
-            <li><strong>Book Online (Official Scheduling):</strong> <a href="/book-online/" class="text-amber-700 font-bold hover:underline">armstronglocksmithinc.com/book-online/</a></li>
-          </ul>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-xl overflow-hidden bg-white border border-slate-200 shadow-luxury-card flex flex-col">
+          <picture>
+            <source type="image/webp" srcset="/images/sako-armstrong-locksmith-technecian-unlocking-a-car-scaled-600.webp 600w, /images/sako-armstrong-locksmith-technecian-unlocking-a-car-scaled-900.webp 900w, /images/sako-armstrong-locksmith-technecian-unlocking-a-car-scaled-1200.webp 1200w" sizes="(max-width: 768px) 100vw, 540px" />
+            <img
+              src="/images/sako-armstrong-locksmith-technecian-unlocking-a-car-scaled.jpg"
+              alt="Technician Sako unlocking a vehicle outside the Armstrong Locksmith storefront at 208 Thompson Ln"
+              class="w-full h-auto aspect-[4/3] object-cover"
+              width="1600"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <div class="p-5 sm:p-6">
+            <h3 class="text-base sm:text-lg font-heading font-black uppercase text-[#0f274a] mb-2">Walk-In Storefront &amp; Free Parking</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Our shop sits right on Thompson Lane near Nolensville Pike and Briley Parkway in South Nashville. Pull right into the free lot in front of the door. Bringing your key, vehicle, or lock cylinder to us saves the mobile trip fee.
+            </p>
+          </div>
         </div>
 
-        <!-- 2. Hours of Operation -->
-        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 border-t-4 border-t-amber-500 shadow-sm space-y-3">
-          <h3 class="text-lg font-extrabold text-[#0f274a] font-heading uppercase">Hours of Operation</h3>
-          <ul class="space-y-2 leading-relaxed">
-            <li><strong>Walk-In Shop Hours (208 Thompson Ln):</strong> Monday – Friday ({storeWeekdays}), Saturday ({storeSaturday}), Sunday (Closed)</li>
-            <li><strong>Mobile Locksmith Van Hours:</strong> Monday – Friday ({mobileWeekdays}), Saturday ({mobileSaturday}), Sunday (Closed)</li>
-            <li class="pt-2 border-t border-slate-100 text-slate-600">
-              <strong>Important Hours Note:</strong> Armstrong Locksmith Inc is <strong>not</strong> a 24/7 or overnight service. Our mobile locksmith vans run extended evening hours until {mobileUntil} Monday–Friday and {mobileSaturday} on Saturday (Closed Sunday).
-            </li>
-          </ul>
+        <div class="rounded-xl overflow-hidden bg-white border border-slate-200 shadow-luxury-card flex flex-col">
+          <picture>
+            <source type="image/webp" srcset="/images/armstrong-locksmith-mobile-workshop-van-interior-nashville-600.webp 600w, /images/armstrong-locksmith-mobile-workshop-van-interior-nashville-900.webp 900w, /images/armstrong-locksmith-mobile-workshop-van-interior-nashville-1200.webp 1200w" sizes="(max-width: 768px) 100vw, 540px" />
+            <img
+              src="/images/armstrong-locksmith-mobile-workshop-van-interior-nashville.jpg"
+              alt="Inside an Armstrong Locksmith mobile service van stocked with key cutting machines and pinning tools in Nashville"
+              class="w-full h-auto aspect-[4/3] object-cover"
+              width="1024"
+              height="768"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <div class="p-5 sm:p-6">
+            <h3 class="text-base sm:text-lg font-heading font-black uppercase text-[#0f274a] mb-2">Equipped Mobile Service Vans</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Locked out or lost every key to your car? Our mobile vans carry the key cutting machines, blank stock, lock pinning kits, and diagnostic programmers needed to finish most jobs right in your driveway or parking spot.
+            </p>
+          </div>
         </div>
+      </div>
 
-        <!-- 3. Services Offered -->
-        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 border-t-4 border-t-amber-500 shadow-sm space-y-3">
-          <h3 class="text-lg font-extrabold text-[#0f274a] font-heading uppercase">Services Offered</h3>
-          <ul class="space-y-2.5 leading-relaxed">
-            <li>
-              <strong>Automotive (<a href="/car-key-replacement-nashville/" class="text-[#0f274a] underline hover:text-amber-600">All-Keys-Lost &amp; Spare Fobs</a>):</strong> On-site &amp; in-shop car key replacement ($95+), push-to-start smart key fobs ($145+), high-security laser key cutting, ignition repair, and damage-free car lockouts ($65+) for:
-              <span class="block mt-1 text-slate-600">
-                &bull; <strong>American:</strong> Ford &amp; Lincoln (official Ford FDRS tool), Chevrolet, GMC, Dodge, RAM (including ProMaster), Jeep, Chrysler, Cadillac &amp; Hummer.<br />
-                &bull; <strong>Asian:</strong> Toyota, Lexus, Honda (including worn ignition wafer repair), Acura, Nissan, Infiniti, Hyundai, Genesis, Kia, Subaru &amp; Mazda.<br />
-                &bull; <strong>European &amp; Exotic:</strong> BMW, MINI, Mercedes-Benz (2000–2014 FBS3 &amp; EIS/ESL), Audi, VW, Volvo (all models up to 2026), Land Rover, Range Rover, Porsche, Bentley, Ferrari, Lamborghini, Rolls-Royce, Maserati &amp; Alfa Romeo.
-              </span>
-            </li>
-            <li>
-              <strong>Residential (<a href="/residential-locksmith-nashville/" class="text-[#0f274a] underline hover:text-amber-600">Home &amp; In-Shop</a>):</strong> In-shop cylinder rekeying ($20/cylinder at 208 Thompson Ln), mobile house lock rekeying (Schlage, Kwikset SmartKey, Yale, Baldwin), smart keypad deadbolts, and damage-free house lockouts.
-            </li>
-            <li>
-              <strong>Commercial (<a href="/commercial-locksmith/" class="text-[#0f274a] underline hover:text-amber-600">Storefront &amp; Office</a>):</strong> Adams Rite aluminum storefront mortise deadlatches, hookbolts, push exit paddles, Alarm Lock Trilogy (DL1200/DL2700) &amp; Dormakaba E-Plex keypads, Detex alarmed exit locks, UL panic crash bars, Grade 1/2 levers, and master key systems.
-            </li>
-          </ul>
+      <div class="mt-6 bg-white border border-slate-200 border-l-4 border-l-amber-500 rounded-xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-6 shadow-sm">
+        <div>
+          <strong class="block font-heading font-black text-sm uppercase text-[#0f274a]">Rahim</strong>
+          <span class="block text-xs font-bold text-amber-600 mt-0.5 mb-1.5">Owner &amp; Master Locksmith</span>
+          <p class="text-sm text-slate-600 leading-relaxed">Handles shop walk-ins, European and exotic car keys, module work, and tough lock repairs.</p>
         </div>
-
-        <!-- 4. Business Details -->
-        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 border-t-4 border-t-amber-500 shadow-sm space-y-3">
-          <h3 class="text-lg font-extrabold text-[#0f274a] font-heading uppercase">Business Details</h3>
-          <ul class="space-y-2 leading-relaxed">
-            <li><strong>Owner &amp; Master Locksmith:</strong> Rahim Ezzadpanah (<strong>over 20 years of hands-on locksmith and automotive key programming experience in the field</strong>; founded Armstrong Locksmith Inc in Nashville in 2015)</li>
-            <li><strong>In-House Field Technicians:</strong> Rahim, Kawa, and Sako (local Nashville technicians — never out-of-state call centers or sub-brokers)</li>
-            <li><strong>Credentials &amp; Reviews:</strong> Certified, Bonded, Insured &amp; Background Checked; <strong>{ratingValue} ★ rating with <span class="arm-review-count">{reviewCount}+</span> <a href="/google-reviews/" class="text-[#0f274a] underline hover:text-amber-600">verified Google reviews</a></strong>, A+ BBB rating, and 5.0 ★ on Thumbtack</li>
-            <li><strong><a href="/service-areas/" class="text-[#0f274a] underline hover:text-amber-600">Service Areas</a>:</strong> Nashville — including South Nashville, West Nashville, Sylvan Park, The Nations, 12 South, East Nashville, Downtown Nashville, Bellevue, and Germantown (37211, 37201, 37203, 37204, 37205, 37206, 37208, 37209, 37210, 37212, 37214, 37215, 37216, 37217, 37219, 37220, 37221) — plus Brentwood, Franklin, Oak Hill, Forest Hills, Belle Meade, Green Hills, Berry Hill, Nolensville, Antioch, Donelson, and Hermitage</li>
-          </ul>
+        <div>
+          <strong class="block font-heading font-black text-sm uppercase text-[#0f274a]">Kawa</strong>
+          <span class="block text-xs font-bold text-amber-600 mt-0.5 mb-1.5">Field Locksmith</span>
+          <p class="text-sm text-slate-600 leading-relaxed">Handles residential home rekeying, smart deadbolts, commercial doors, and everyday car key calls.</p>
+        </div>
+        <div>
+          <strong class="block font-heading font-black text-sm uppercase text-[#0f274a]">Sako</strong>
+          <span class="block text-xs font-bold text-amber-600 mt-0.5 mb-1.5">Field Locksmith</span>
+          <p class="text-sm text-slate-600 leading-relaxed">Handles damage-free car lockouts, spare keys, push-to-start fobs, and mobile dispatch across Nashville.</p>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Everyday Services Section -->
+  <section class="py-14 sm:py-20 bg-white px-4 sm:px-6 lg:px-8 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 block mb-1">How We Can Help</span>
+        <h2 class="text-2xl sm:text-3xl font-heading font-black uppercase text-[#0f274a] leading-tight">
+          Everyday Locksmith Work Under One Roof
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl leading-relaxed">
+          A clear look at the three core jobs we handle every day across Nashville.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-amber-500 rounded-xl p-6 flex flex-col gap-2.5">
+          <h3 class="text-base sm:text-lg font-heading font-black uppercase text-[#0f274a]">Car Keys &amp; Lockouts</h3>
+          <p class="text-sm text-slate-600 leading-relaxed flex-1">
+            Spare keys, lost-key replacements, smart push-to-start fobs, ignition repairs, and damage-free car lockouts for American, Asian, European, and exotic vehicles. Typically 40% to 60% less than the dealership, with no tow truck needed.
+          </p>
+          <a href="/car-key-replacement-nashville/" class="text-sm font-extrabold text-[#0f274a] hover:text-amber-600 hover:underline mt-2 inline-block">View Car Key Services &rarr;</a>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-[#0f274a] rounded-xl p-6 flex flex-col gap-2.5">
+          <h3 class="text-base sm:text-lg font-heading font-black uppercase text-[#0f274a]">Home Lock Rekeying</h3>
+          <p class="text-sm text-slate-600 leading-relaxed flex-1">
+            Just moved in or need old keys to stop working? Bring your lock cylinders to our counter for $20 per cylinder, or have our van come rekey your house doors, install deadbolts, or set up a keypad lock.
+          </p>
+          <a href="/nashville-rekey-service/" class="text-sm font-extrabold text-[#0f274a] hover:text-amber-600 hover:underline mt-2 inline-block">View Rekeying Services &rarr;</a>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-[#0f274a] rounded-xl p-6 flex flex-col gap-2.5">
+          <h3 class="text-base sm:text-lg font-heading font-black uppercase text-[#0f274a]">Commercial Storefronts</h3>
+          <p class="text-sm text-slate-600 leading-relaxed flex-1">
+            We service glass storefront doors, mortise locks, push exit paddles, panic bars, commercial keypad levers, door closers, and master key systems for Nashville shops, offices, and property managers.
+          </p>
+          <a href="/commercial-locksmith/" class="text-sm font-extrabold text-[#0f274a] hover:text-amber-600 hover:underline mt-2 inline-block">View Commercial Services &rarr;</a>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-[#0f274a]">
+        <a href="/locksmith-pricing-nashville/" class="underline decoration-amber-500 underline-offset-4 hover:text-amber-600">See Upfront Pricing &rarr;</a>
+        <a href="/european-car-key-specialist/" class="underline decoration-amber-500 underline-offset-4 hover:text-amber-600">European &amp; Exotic Keys &rarr;</a>
+        <a href="/service-areas/" class="underline decoration-amber-500 underline-offset-4 hover:text-amber-600">See Areas We Serve &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Location, Hours & Credentials -->
+  <section class="py-14 sm:py-20 bg-slate-50 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 block mb-1">Visit or Call</span>
+        <h2 class="text-2xl sm:text-3xl font-heading font-black uppercase text-[#0f274a] leading-tight">
+          Shop Location, Hours &amp; Credentials
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl p-6 sm:p-7 border border-slate-200 border-t-4 border-t-amber-500 shadow-sm">
+          <h3 class="text-base sm:text-lg font-heading font-black uppercase text-[#0f274a] mb-4">Contact &amp; Storefront</h3>
+          <ul class="divide-y divide-slate-100 text-sm text-slate-700">
+            <li class="py-2.5 leading-relaxed">
+              <strong class="text-[#0f274a]">Address:</strong>{' '}
+              <a href="/nashville-locksmith-storefront/" class="text-[#0f274a] font-bold underline decoration-slate-300 underline-offset-2 hover:text-amber-600">208 Thompson Ln, Nashville, TN 37211</a>
+              <span class="block text-xs text-slate-500 mt-0.5">Woodbine / South Nashville &bull; Free parking &bull; $0 walk-in fee</span>
+            </li>
+            <li class="py-2.5">
+              <strong class="text-[#0f274a]">Call or Text:</strong>{' '}
+              <a href="tel:6156258000" class="text-emerald-700 font-bold hover:underline">(615) 625-8000</a>
+            </li>
+            <li class="py-2.5">
+              <strong class="text-[#0f274a] block sm:inline">Email:</strong>{' '}
+              <a href="mailto:locksmith@armstronglocksmithinc.com" class="text-[#0f274a] font-semibold text-[13px] sm:text-sm underline decoration-slate-300 underline-offset-2 hover:text-amber-600 break-words">locksmith@armstronglocksmithinc.com</a>
+            </li>
+            <li class="py-2.5">
+              <strong class="text-[#0f274a]">Credentials:</strong> Certified, Bonded, Insured &amp; Background Checked
+            </li>
+            <li class="py-2.5">
+              <strong class="text-[#0f274a]">Rating:</strong> {ratingValue} &#9733; with <span class="arm-review-count">{reviewCount}+</span> verified Google reviews &bull; A+ BBB &bull; 5.0 &#9733; Thumbtack
+            </li>
+            <li class="py-2.5">
+              <strong class="text-[#0f274a]">Payments:</strong>{' '}
+              <a href="/payment-methods/" class="text-[#0f274a] font-semibold underline decoration-slate-300 underline-offset-2 hover:text-amber-600">Cards, Apple Pay, Google Pay, Zelle, Venmo &amp; Cash</a>
+            </li>
+            <li class="py-2.5">
+              <strong class="text-[#0f274a]">Coverage:</strong> Nashville and nearby Middle Tennessee communities (<a href="/service-areas/" class="text-[#0f274a] font-semibold underline decoration-slate-300 underline-offset-2 hover:text-amber-600">full map &amp; list</a>)
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 sm:p-7 border border-slate-200 border-t-4 border-t-amber-500 shadow-sm">
+          <h3 class="text-base sm:text-lg font-heading font-black uppercase text-[#0f274a] mb-4">Hours of Operation</h3>
+          <div class="divide-y divide-slate-100 text-sm text-slate-700">
+            <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-0.5">
+              <strong class="text-[#0f274a]">Walk-In Shop (Mon–Fri)</strong>
+              <span>{storeWeekdays}</span>
+            </div>
+            <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-0.5">
+              <strong class="text-[#0f274a]">Walk-In Shop (Saturday)</strong>
+              <span>{storeSaturday}</span>
+            </div>
+            <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-0.5">
+              <strong class="text-[#0f274a]">Mobile Vans (Mon–Fri)</strong>
+              <span>{mobileWeekdays}</span>
+            </div>
+            <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-0.5">
+              <strong class="text-[#0f274a]">Mobile Vans (Saturday)</strong>
+              <span>{mobileSaturday}</span>
+            </div>
+            <div class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-0.5">
+              <strong class="text-[#0f274a]">Sunday (Shop &amp; Mobile)</strong>
+              <span>Closed</span>
+            </div>
+          </div>
+          <p class="mt-4 pt-3 border-t border-slate-200 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            We are <strong>not</strong> a 24/7 or overnight locksmith. Mobile vans run until {mobileUntil} Monday through Friday and {mobileSaturday} on Saturday, and we are closed on Sundays.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Google Reviews Section (Live-Synced) -->
+  <section class="py-12 sm:py-16 bg-white px-4 sm:px-6 lg:px-8">
+    <ServiceReviews service="all" label="Nashville" limit={3} />
+    <p class="mt-6 text-sm text-slate-600 text-center">
+      Read all <span class="arm-review-count font-bold text-[#0f274a]">{reviewCount}+</span> verified reviews on our{' '}
+      <a href="/google-reviews/" class="text-[#0f274a] font-bold underline hover:text-amber-600">Google Reviews page &rarr;</a>
+    </p>
+  </section>
+
+  <!-- Bottom CTA Band -->
+  <section class="bg-showroom text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 text-center border-t-4 border-amber-500">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-2xl sm:text-3xl font-heading font-black uppercase text-white">
+        Need a Key or Lock Help Today?
+      </h2>
+      <p class="text-slate-200 text-sm sm:text-base mt-2.5 mb-6 max-w-xl mx-auto leading-relaxed">
+        Walk right into 208 Thompson Lane during shop hours for $0 service call fee, or give us a call and we can quote your job upfront.
+      </p>
+      <div data-nosnippet class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+        <a href="tel:6156258000" class="px-7 py-3.5 rounded-xl bg-gold-metallic text-slate-950 font-extrabold text-sm inline-flex items-center justify-center transition active:scale-95 whitespace-nowrap">
+          Call (615) 625-8000
+        </a>
+        <a href="/book-online/" class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/30 text-white font-bold text-sm inline-flex items-center justify-center transition whitespace-nowrap">
+          Book Online
+        </a>
+      </div>
+    </div>
+  </section>
+
 </Layout>
